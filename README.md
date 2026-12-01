@@ -18,7 +18,7 @@
 <details>
 <summary><strong>Mục lục nhanh</strong></summary>
 
-1. [Nâng cấp v5.1.0 so với nền tảng v4.0 trong báo cáo](#1-nâng-cấp-v510-so-với-nền-tảng-v40-trong-báo-cáo)
+1. [Tính năng cốt lõi (v5.1.0)](#1-tính-năng-cốt-lõi-v510)
 2. [Kiến trúc tổng quan & Ranh giới tin cậy](#2-kiến-trúc-tổng-quan--ranh-giới-tin-cậy)
 3. [Hướng dẫn khởi chạy nhanh](#3-hướng-dẫn-khởi-chạy-nhanh)
 4. [Danh bạ tài khoản mẫu & phân quyền Multi-Tenant](#4-danh-bạ-tài-khoản-mẫu--phân-quyền-multi-tenant)
@@ -34,21 +34,17 @@
 
 ---
 
-## 1. Nâng cấp v5.1.0 so với nền tảng v4.0 trong báo cáo
+## 1. Tính năng cốt lõi (v5.1.0)
 
-Phiên bản **v5.1.0** kế thừa trọn vẹn chuỗi phòng thủ chiều sâu 5 trách nhiệm từ báo cáo gốc **v4.0**, đồng thời bổ sung lớp quản trị vòng đời dữ liệu & đóng các lỗ hổng thực thi được phát hiện khi rà soát:
-
-| Khía cạnh | Nền tảng v4.0 (Báo cáo) | Nâng cấp v5.1.0 (Repository hiện tại) |
-|---|---|---|
-| **Cô lập tổ chức** | Phân tách theo `department` trên 3 bản ghi mẫu | **Multi-Tenant (`demo` / `beta`)**: `tenant_id` gắn vào tài khoản & JWT; chính sách PostgreSQL `AS RESTRICTIVE` + `FORCE RLS` trên cả 3 bảng với 2.003 dòng dữ liệu tổng hợp |
-| **Đánh giá & nghĩa vụ** | Đánh giá luật ABAC + ViewPlan cơ bản | **Một lượt đánh giá OPA duy nhất** cho mỗi request (`gateway/evaluation`); kiểm khớp toàn bộ `resource`, `tenant`, `scope`, `department`, `columns`, `mask` và `limit` với release đã ký |
-| **Quản trị chính sách** | Đọc `policies.json` tĩnh từ đĩa | **Signed Policy Releases**: Ký số kép bởi 2 khóa **Ed25519** độc lập, lưu bất biến theo SHA-256, kích hoạt compare-and-swap (`--expected`), hỗ trợ **Impact Analysis** & **Rollback** có xác thực |
-| **Cấp quyền nhạy cảm** | Quy tắc tĩnh theo role/department | **Time-Limited Access Governance**: Yêu cầu mục đích 10–500 ký tự, thời hạn 60–3.600 giây, bắt buộc admin khác người yêu cầu cùng tenant phê duyệt; hết hạn thật & thu hồi tức thì |
-| **Phân trang dữ liệu** | Trả tối đa 100 dòng cố định | **Bound Keyset Pagination**: Cursor ký HMAC (TTL 10 phút) ràng buộc user, session `jti`, resource, `policy_revision` và `page_size`; đánh giá lại quyền trên từng trang |
-| **Phiên & Kiểm toán** | SQLite `sessions.sqlite` đơn lẻ | **Shared PostgreSQL Session Store** (role `gateway_session` tách biệt) + **SQLite WAL Audit** 3 pha (`received` / `intent` / `response`) mã hóa **AES-GCM**, hỗ trợ **Decision Replay** |
-| **Sao lưu & Khôi phục** | Chưa có quy trình sao lưu toàn runtime | **Encrypted Backup & Isolated Restore**: Đóng gói AES-GCM cả PostgreSQL (`pg_dump`), SQLite WAL và cấu hình/PKI; kiểm chứng khôi phục trong container cô lập `--network none` |
-
-Chi tiết nâng cấp: [docs/upgrade-v4-v5.md](docs/upgrade-v4-v5.md) và [docs/upgrade-v5-v5.1.md](docs/upgrade-v5-v5.1.md).
+| Thành phần | Cơ chế thực thi trên v5.1.0 |
+|---|---|
+| **Cô lập tổ chức (Multi-Tenant)** | `tenant_id` xác thực từ registry phía máy chủ và gắn cứng vào JWT; chính sách PostgreSQL `AS RESTRICTIVE` + `FORCE RLS` trên cả 3 bảng với 2.003 dòng dữ liệu tổng hợp (`demo` & `beta`). |
+| **Đánh giá & Nghĩa vụ hợp đồng** | Một lượt đánh giá OPA duy nhất (`gateway/evaluation`) cho mỗi request; đối chiếu chặt chẽ `resource`, `tenant`, `scope`, `department`, `columns`, `mask` và `limit` với bản release đã ký trước khi truy vấn SQL. |
+| **Quản trị chính sách ký số** | **Signed Policy Releases** dùng chữ ký kép **Ed25519** từ 2 khóa độc lập, định danh bất biến theo SHA-256, kích hoạt compare-and-swap (`--expected`), hỗ trợ **Impact Analysis** & **Rollback** có xác thực. |
+| **Phê duyệt truy cập có thời hạn** | **Time-Limited Access Governance**: yêu cầu mục đích 10–500 ký tự, thời hạn 60–3.600 giây, bắt buộc admin khác người gửi cùng tenant phê duyệt; hết hạn thật & thu hồi tức thì. |
+| **Phân trang keyset ràng buộc** | **Bound Keyset Pagination**: cursor ký HMAC (TTL 10 phút) ràng buộc user, session `jti`, resource, `policy_revision` và `page_size`; đánh giá lại toàn bộ quyền trên từng trang. |
+| **Phiên dùng chung & Kiểm toán** | **Shared PostgreSQL Session Store** (role `gateway_session` tách biệt) + **SQLite WAL Audit** 3 pha (`received` / `intent` / `response`) mã hóa **AES-GCM**, hỗ trợ **Decision Replay**. |
+| **Sao lưu & Khôi phục cô lập** | Đóng gói mã hóa AES-GCM cả PostgreSQL (`pg_dump`), SQLite WAL và cấu hình/PKI; kiểm chứng khôi phục trong container cô lập `--network none`. |
 
 ---
 
@@ -323,7 +319,7 @@ Thử nghiệm đo tải vòng kín (**closed-loop HTTPS**, xác thực CA & hos
 **Nhận xét kỹ thuật từ dữ liệu thô ([benchmark.json](evidence/benchmark.json) & [benchmark-samples.csv](evidence/benchmark-samples.csv)):**
 * **OPA không phải nút thắt ở cấu hình 12 chính sách chuẩn:** Độ trễ đánh giá OPA giữ phẳng quanh **1.14–1.16 ms** xuyên suốt cả 3 mức đồng thời (chỉ chiếm **~0.6%–2.2%** độ trễ toàn trình).
 * **Đánh đổi của cơ chế bền vững (Durable Audit & Shared Sessions):** Việc bổ sung xác thực session qua PostgreSQL, kiểm tra chữ ký release, và ghi 3 pha audit vào SQLite WAL (`synchronous=FULL`) làm thông lượng bão hòa quanh **~50 RPS** ở tải đồng thời cao trên một host đơn lẻ — đổi lại đảm bảo **0% lỗi** (`0/300`) và không đánh mất bằng chứng kiểm toán.
-* **Lưu ý phạm vi:** Đây là phép đo trên một máy cục bộ có thể chia sẻ CPU/IO với tác vụ khác, không phải ước lượng sức tải production hay kết quả open-loop trên cụm đa nút. Kết quả benchmark ma trận chính sách (50–5.000 luật) của giai đoạn v4.0 và lịch sử ngày 23/10/2026 được lưu tách biệt tại [evidence/history/2026-10-23/README.md](evidence/history/2026-10-23/README.md).
+* **Lưu ý phạm vi:** Đây là phép đo trên một máy cục bộ có thể chia sẻ CPU/IO với tác vụ khác, không phải ước lượng sức tải production hay kết quả open-loop trên cụm đa nút.
 
 ---
 
@@ -430,7 +426,7 @@ zero-trust-data-gateway/
 ├── benchmark/                      # Bộ sinh chính sách & oracle cho thử nghiệm benchmark
 ├── data/                           # Dữ liệu fixture tổng hợp phục vụ nghiên cứu
 ├── docs/                           # Tài liệu kiến trúc, API, vận hành, kết quả & ảnh showcase/charts
-├── evidence/                       # Minh chứng xác thực v5.1.0 (JSON, XML, CSV, PNG) & history 2026-10-23
+├── evidence/                       # Minh chứng xác thực v5.1.0 (JSON, XML, CSV, PNG)
 ├── .gateway.example/               # Bản vẽ mẫu cấu trúc .gateway/ (không chứa khóa/mật khẩu thật)
 ├── .github/workflows/verify.yml    # GitHub Actions CI pipeline
 ├── compose.gateway.yml             # Vi phân đoạn 4 container Docker (edge / internal backend)
@@ -460,11 +456,10 @@ Dự án công bố minh bạch các đánh đổi và phạm vi chưa triển k
   * [Đặc tả API Gateway v5.1 (English)](docs/api-reference.md)
   * [Báo cáo Kết quả Kiểm chứng & Benchmark (Tiếng Việt)](docs/portfolio-results.md)
   * [Đánh giá An ninh & Phạm vi Regression (Tiếng Việt)](docs/security-review.md)
-  * [Báo cáo Nâng cấp v4 → v5](docs/upgrade-v4-v5.md) & [v5 → v5.1](docs/upgrade-v5-v5.1.md)
   * [Lịch sử thay đổi (CHANGELOG)](CHANGELOG.md) · [Chính sách Bảo mật (SECURITY)](SECURITY.md) · [Đóng góp (CONTRIBUTING)](CONTRIBUTING.md) · [Tổng quan Evidence](evidence/README.md)
 * **Chuẩn & Tài liệu tham khảo:**
   * [NIST SP 800-207 — Zero Trust Architecture](https://csrc.nist.gov/publications/detail/sp/800-207/final)
   * [NIST SP 800-162 — Guide to Attribute Based Access Control (ABAC)](https://csrc.nist.gov/publications/detail/sp/800-162/final)
   * [RFC 8705 — OAuth 2.0 Mutual-TLS Client Authentication and Certificate-Bound Access Tokens](https://datatracker.ietf.org/doc/html/rfc8705)
   * [PostgreSQL 16 Row Security Policies](https://www.postgresql.org/docs/16/ddl-rowsecurity.html) & [Open Policy Agent Docs](https://www.openpolicyagent.org/docs)
-* **Bối cảnh học thuật gốc:** Đề tài Bài tập lớn Bảo mật dữ liệu (*Nghiên cứu và mô phỏng cơ chế ra quyết định truy cập trong kiến trúc Zero Trust*) — Nhóm 9, Bộ môn Kỹ thuật Dữ liệu, Khoa Viễn thông 1, Học viện Công nghệ Bưu chính Viễn thông (PTIT), 2026; sau đó được mở rộng thành phiên bản kỹ thuật **v5.1.0**.
+* **Bối cảnh học thuật:** Đề tài Bài tập lớn Bảo mật dữ liệu (*Nghiên cứu và mô phỏng cơ chế ra quyết định truy cập trong kiến trúc Zero Trust*) — Nhóm 9, Bộ môn Kỹ thuật Dữ liệu, Khoa Viễn thông 1, Học viện Công nghệ Bưu chính Viễn thông (PTIT), 2026.

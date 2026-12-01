@@ -18,7 +18,7 @@
 <details>
 <summary><strong>Quick Table of Contents</strong></summary>
 
-1. [What Changed from v4.0 Report Baseline to v5.1.0](#1-what-changed-from-v40-report-baseline-to-v510)
+1. [Core Capabilities (v5.1.0)](#1-core-capabilities-v510)
 2. [Architecture & Trust Boundaries](#2-architecture--trust-boundaries)
 3. [Quick Start](#3-quick-start)
 4. [Synthetic Accounts & Multi-Tenant Roles](#4-synthetic-accounts--multi-tenant-roles)
@@ -34,21 +34,17 @@
 
 ---
 
-## 1. What Changed from v4.0 Report Baseline to v5.1.0
+## 1. Core Capabilities (v5.1.0)
 
-Version **5.1.0** preserves the core five-responsibility defense-in-depth pipeline from the original academic **v4.0** baseline while closing enforcement gaps and adding full operational governance:
-
-| Capability | v4.0 Report Baseline | v5.1.0 Current Implementation |
-|---|---|---|
-| **Tenant Isolation** | Department separation on 3 fixture rows | **Multi-Tenant (`demo` / `beta`)**: server-side `tenant_id` bound into JWT; `AS RESTRICTIVE` tenant gate + `FORCE RLS` across 2,003 synthetic rows |
-| **Policy & Obligations** | Separate policy evaluation + view plan | **Single OPA Evaluation** per request (`gateway/evaluation`); exact verification of `resource`, `tenant`, `scope`, `department`, `columns`, `mask`, and `limit` against signed release |
-| **Policy Governance** | Static `policies.json` on disk | **Dual-Ed25519 Signed Releases**: content-addressed SHA-256 bundles, compare-and-swap activation (`--expected`), **Impact Analysis**, and verified **Rollback** |
-| **Sensitive Access** | Static role/department ABAC rules | **Time-Limited Access Approvals**: 10–500 char purpose, 60–3,600s grant TTL, independent same-tenant admin approval, instant revocation & real expiry |
-| **Pagination** | Fixed 100-row cap | **Bound Keyset Pagination**: HMAC cursor (10-min TTL) bound to subject, session `jti`, resource, `policy_revision`, and `page_size`; re-verified per page |
-| **Sessions & Audit** | Local `sessions.sqlite` only | **Shared PostgreSQL Session Store** (isolated `gateway_session` role) + **3-phase SQLite WAL Audit** encrypted with **AES-GCM** and **Decision Replay** |
-| **Disaster Recovery** | Manual runtime backup only | **Encrypted Backup & Isolated Restore**: AES-GCM archive of PostgreSQL (`pg_dump`), SQLite WAL, and PKI/releases; verified in `--network none` container |
-
-Full upgrade details: [docs/upgrade-v4-v5.md](docs/upgrade-v4-v5.md) and [docs/upgrade-v5-v5.1.md](docs/upgrade-v5-v5.1.md).
+| Capability | v5.1.0 Enforcement |
+|---|---|
+| **Multi-Tenant Isolation** | Server-resolved `tenant_id` bound into the JWT; PostgreSQL `AS RESTRICTIVE` tenant gate + `FORCE RLS` across all three protected tables and 2,003 synthetic rows (`demo` & `beta`). |
+| **Atomic Policy & ViewPlan Contract** | Single OPA evaluation per request (`gateway/evaluation`); strict validation of `resource`, `tenant`, `scope`, `department`, `columns`, `mask`, and `limit` against the signed release before executing SQL. |
+| **Signed Policy Releases** | Content-addressed SHA-256 bundles signed by two independent **Ed25519** keys, compare-and-swap activation (`--expected`), **Impact Analysis**, and verified **Rollback**. |
+| **Time-Limited Access Governance** | Scoped access requests (10–500 char purpose, 60–3,600s TTL) requiring approval by a different same-tenant admin, with instant revocation and real clock expiry. |
+| **Bound Keyset Pagination** | HMAC-signed keyset cursors (10-min TTL) bound to subject, session `jti`, resource, `policy_revision`, and `page_size`; full authorization re-checked on every page. |
+| **Shared Sessions & Encrypted Audit** | Shared PostgreSQL session store (isolated `gateway_session` role) + 3-phase SQLite WAL audit (`received` / `intent` / `response`) encrypted with **AES-GCM** for deterministic **Decision Replay**. |
+| **Encrypted Backup & Isolated Restore** | AES-GCM archives capturing PostgreSQL (`pg_dump`), SQLite WAL stores, and PKI/releases; restore verified in an isolated `--network none` container. |
 
 ---
 
@@ -316,7 +312,7 @@ Measured via `python -m scripts.benchmark_portfolio` (CA-verified HTTPS, `analys
 **Observations ([benchmark.json](evidence/benchmark.json) & [benchmark-samples.csv](evidence/benchmark-samples.csv)):**
 * **OPA stays flat at ~1.15 ms:** At 12 enterprise rules, OPA accounts for only **~0.6%–2.2%** of end-to-end request latency across all concurrency levels.
 * **Durability trade-off:** Enforcing per-request PostgreSQL session checks, signed release validation, and 3-phase SQLite WAL (`synchronous=FULL`) audit persistence caps single-host throughput around **~50 RPS** while maintaining **0% errors (`0/300`)**.
-* **Scope caveat:** Measurements are single-host closed-loop runs on a shared workstation, not a multi-node production capacity claim. Earlier v5.0 / 2026-10-23 measurements are archived separately in [evidence/history/2026-10-23/README.md](evidence/history/2026-10-23/README.md).
+* **Scope caveat:** Measurements are single-host closed-loop runs on a shared workstation, not a multi-node production capacity claim.
 
 ---
 
@@ -400,7 +396,7 @@ zero-trust-data-gateway/
 ├── benchmark/                      # Policy generator & benchmark oracle
 ├── data/                           # Synthetic research fixtures
 ├── docs/                           # Architecture, runbook, API reference, results & charts
-├── evidence/                       # Verified v5.1.0 artifacts & 2026-10-23 historical baseline
+├── evidence/                       # Verified v5.1.0 artifacts (JSON, XML, CSV, PNG)
 ├── .gateway.example/               # Secret-free runtime directory blueprint
 ├── .github/workflows/verify.yml    # GitHub Actions verification workflow
 ├── compose.gateway.yml             # 4-container micro-segmented Docker Compose topology
@@ -421,6 +417,6 @@ zero-trust-data-gateway/
 
 ## 11. Deep-Dive Documentation & References
 
-* **Project Docs:** [Architecture & Threat Model](docs/portfolio-architecture.md) · [Demo & Operations Runbook](docs/portfolio-demo.md) · [Backup & Restore](docs/operations.md) · [API Reference](docs/api-reference.md) · [Verification Results](docs/portfolio-results.md) · [Security Review](docs/security-review.md) · [Upgrade v4→v5](docs/upgrade-v4-v5.md) · [Upgrade v5→v5.1](docs/upgrade-v5-v5.1.md) · [CHANGELOG](CHANGELOG.md) · [SECURITY](SECURITY.md) · [CONTRIBUTING](CONTRIBUTING.md) · [Evidence Index](evidence/README.md)
+* **Project Docs:** [Architecture & Threat Model](docs/portfolio-architecture.md) · [Demo & Operations Runbook](docs/portfolio-demo.md) · [Backup & Restore](docs/operations.md) · [API Reference](docs/api-reference.md) · [Verification Results](docs/portfolio-results.md) · [Security Review](docs/security-review.md) · [CHANGELOG](CHANGELOG.md) · [SECURITY](SECURITY.md) · [CONTRIBUTING](CONTRIBUTING.md) · [Evidence Index](evidence/README.md)
 * **Standards:** [NIST SP 800-207](https://csrc.nist.gov/publications/detail/sp/800-207/final) · [NIST SP 800-162](https://csrc.nist.gov/publications/detail/sp/800-162/final) · [RFC 8705](https://datatracker.ietf.org/doc/html/rfc8705) · [PostgreSQL 16 RLS](https://www.postgresql.org/docs/16/ddl-rowsecurity.html) · [OPA Docs](https://www.openpolicyagent.org/docs)
-* **Academic Origin:** Originally developed for the Data Security coursework project at PTIT (Posts and Telecommunications Institute of Technology, Faculty of Telecommunications 1, Department of Data Engineering — Group 9, 2026) and subsequently engineered into **v5.1.0**.
+* **Academic Context:** Data Security coursework project at PTIT (Posts and Telecommunications Institute of Technology, Faculty of Telecommunications 1, Department of Data Engineering — Group 9, 2026).
