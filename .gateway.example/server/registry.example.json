@@ -1,0 +1,94 @@
+{
+  "accounts": {
+    "engineer": {
+      "subject": {
+        "id": "engineer",
+        "tenant_id": "demo",
+        "role": "data_engineer",
+        "department": "data",
+        "clearance": "restricted"
+      },
+      "password_hash": "<pbkdf2_sha256_600000_iterations>",
+      "enabled": true,
+      "auth_version": 1
+    },
+    "analyst": {
+      "subject": {
+        "id": "analyst",
+        "tenant_id": "demo",
+        "role": "marketing_analyst",
+        "department": "marketing",
+        "clearance": "confidential"
+      },
+      "password_hash": "<pbkdf2_sha256_600000_iterations>",
+      "enabled": true,
+      "auth_version": 1
+    },
+    "finance": {
+      "subject": {
+        "id": "finance",
+        "tenant_id": "demo",
+        "role": "risk_analyst",
+        "department": "finance",
+        "clearance": "restricted"
+      },
+      "password_hash": "<pbkdf2_sha256_600000_iterations>",
+      "enabled": true,
+      "auth_version": 1
+    },
+    "admin": {
+      "subject": {
+        "id": "admin",
+        "tenant_id": "demo",
+        "role": "admin",
+        "department": "data",
+        "clearance": "restricted"
+      },
+      "password_hash": "<pbkdf2_sha256_600000_iterations>",
+      "enabled": true,
+      "auth_version": 1
+    },
+    "data_owner": {
+      "subject": {
+        "id": "data_owner",
+        "tenant_id": "demo",
+        "role": "admin",
+        "department": "data",
+        "clearance": "restricted"
+      },
+      "password_hash": "<pbkdf2_sha256_600000_iterations>",
+      "enabled": true,
+      "auth_version": 1
+    },
+    "beta_analyst": {
+      "subject": {
+        "id": "beta_analyst",
+        "tenant_id": "beta",
+        "role": "marketing_analyst",
+        "department": "marketing",
+        "clearance": "confidential"
+      },
+      "password_hash": "<pbkdf2_sha256_600000_iterations>",
+      "enabled": true,
+      "auth_version": 1
+    },
+    "beta_admin": {
+      "subject": {
+        "id": "beta_admin",
+        "tenant_id": "beta",
+        "role": "admin",
+        "department": "marketing",
+        "clearance": "restricted"
+      },
+      "password_hash": "<pbkdf2_sha256_600000_iterations>",
+      "enabled": true,
+      "auth_version": 1
+    }
+  },
+  "devices": {
+    "<COMPANY_DEVICE_X509_HEX_SERIAL>": {
+      "id": "company-laptop-01",
+      "enabled": true
+    }
+  }
+}
