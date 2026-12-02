@@ -23,7 +23,18 @@ Cổng truy cập dữ liệu đa tổ chức (Multi-Tenant) theo kiến trúc Z
 
 ## Kiến trúc Hệ thống
 
-![Sơ đồ Kiến trúc và Ranh giới tin cậy](docs/images/architecture.png)
+```mermaid
+flowchart LR
+    Client["Client<br/>mTLS X.509 + JWT"] --> Nginx["Nginx Edge PEP<br/>:28443 mTLS"]
+    Nginx --> Gateway["FastAPI Gateway<br/>PEP + Context PIP"]
+    Gateway --> Sessions[("PostgreSQL<br/>Phiên dùng chung")]
+    Gateway --> Gate{"OPA v1.4.2 +<br/>Cổng Phê duyệt"}
+    Releases[("Chính sách ký số<br/>Dual-Ed25519")] --> Gate
+    Gate -->|allow| DataDB[("PostgreSQL 16<br/>FORCE RLS + Che cột SQL")]
+    Gate -->|deny / lỗi| Reject["Fail-Closed 403 / 503<br/>db_queried = false"]
+    DataDB --> Audit[("SQLite WAL<br/>Audit AES-GCM & Replay")]
+    Reject --> Audit
+```
 
 Hệ thống triển khai 4 container Docker cho 5 lớp trách nhiệm; chỉ Nginx mở cổng loopback `https://127.0.0.1:28443`, toàn bộ dịch vụ phía sau nằm trong mạng Docker cô lập `internal: true`:
 

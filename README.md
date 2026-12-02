@@ -23,7 +23,18 @@ A multi-tenant Zero Trust data access gateway written in Python (FastAPI), Open 
 
 ## Architecture
 
-![Architecture and Trust Boundaries](docs/images/architecture.png)
+```mermaid
+flowchart LR
+    Client["Client<br/>mTLS X.509 + JWT"] --> Nginx["Nginx Edge PEP<br/>:28443 mTLS"]
+    Nginx --> Gateway["FastAPI Gateway<br/>PEP + Context PIP"]
+    Gateway --> Sessions[("PostgreSQL<br/>Shared Sessions")]
+    Gateway --> Gate{"OPA v1.4.2 +<br/>Grant Gate"}
+    Releases[("Dual-Ed25519<br/>Policy Releases")] --> Gate
+    Gate -->|allow| DataDB[("PostgreSQL 16<br/>FORCE RLS + Masking")]
+    Gate -->|deny / error| Reject["Fail-Closed 403 / 503<br/>db_queried = false"]
+    DataDB --> Audit[("SQLite WAL<br/>AES-GCM Audit & Replay")]
+    Reject --> Audit
+```
 
 Four Docker containers run across five logical layers; only Nginx exposes loopback `https://127.0.0.1:28443`, while backend containers communicate exclusively on an `internal: true` Docker network:
 
