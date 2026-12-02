@@ -1,21 +1,21 @@
 # Kết quả kiểm chứng v5.1.0
 
-Tạo từ lượt final gate kết thúc ngày **2026-11-13**. Đây là thực thi Windows/Docker cục bộ, dữ liệu synthetic. CI trên GitHub là một lượt thực thi riêng, phải xem trạng thái workflow của đúng commit; không lấy kết quả local để gọi là CI PASS.
+Tạo từ lượt final gate kết thúc ngày **2026-12-02**. Đây là thực thi Windows/Docker cục bộ, dữ liệu synthetic. CI trên GitHub là một lượt thực thi riêng, phải xem trạng thái workflow của đúng commit; không lấy kết quả local để gọi là CI PASS.
 
 ## Phạm vi và kết quả
 
 | Nhóm | Kết quả thực thi | Minh chứng |
 |---|---|---|
-| Python với OPA thật | 359 passed, 0 failed/error, 0 platform skip; 122.992 giây | [JUnit](../evidence/pytest.xml) |
+| Python với OPA thật | 359 passed, 0 failed/error, 0 platform skip; 114.021 giây | [JUnit](../evidence/pytest.xml) |
 | Docker, mTLS, RLS, policy/recovery | 32/32 PASS | [Live JSON](../evidence/live-validation.json) |
 | Phê duyệt, expiry và pagination | 22/22 PASS | [Governance JSON](../evidence/governance.json) |
 | Trình duyệt thật | 10/10 PASS; Playwright Chromium | [Browser JSON](../evidence/browser.json) |
-| Sao lưu và khôi phục cô lập | 34 file, PostgreSQL restored, SQLite integrity OK | [Recovery JSON](../evidence/recovery.json) |
-| Snapshot kiểm toán khôi phục | 818 snapshot xác thực/giải mã; nội dung không công bố | Recovery JSON |
+| Sao lưu và khôi phục cô lập | 31 file, PostgreSQL restored, SQLite integrity OK | [Recovery JSON](../evidence/recovery.json) |
+| Snapshot kiểm toán khôi phục | 390 snapshot xác thực/giải mã; nội dung không công bố | Recovery JSON |
 | Dependency audit Python | 64 packages; 0 lỗ hổng đã biết được trả về tại thời điểm quét | [pip-audit JSON](../evidence/dependency-audit.json) |
 | Source trong lượt gate | Không đổi; mọi bước exit 0 | [Receipt](../evidence/verification-receipt.json) |
 
-Source/config SHA-256: `9f85738a5121953af22d8f2106b2f204e61e0698ca865c34ce24e64e8d77c7cd`. Receipt bao phủ code/config/test, không bao phủ mọi tài liệu hoặc chứng minh nguồn chưa bị administrator thay. Log đầy đủ lưu cục bộ và trong CI artifact; các file log không được đưa vào source package.
+Source/config SHA-256: `81103c6224cb8b6e58ea6da8533c3591aa4a8ad39670a9219d851eb953ef13c1`. Receipt bao phủ code/config/test, không bao phủ mọi tài liệu hoặc chứng minh nguồn chưa bị administrator thay. Log đầy đủ lưu cục bộ và trong CI artifact; các file log không được đưa vào source package.
 
 Chỉ ca kiểm tra Windows file-sharing được phép SKIP trên Linux. Mọi skip khác hoặc lỗi test làm bước tổng hợp thất bại; số pass luôn trừ số skip thực tế, không đổi SKIP thành PASS.
 
@@ -58,9 +58,9 @@ Số dòng customer thực tế: **2003**; financial: **2**; production: **2**. 
 
 | Concurrent clients | Mẫu | P50 ms | P95 ms | RPS | Lỗi | OPA P50 ms |
 |---|---:|---:|---:|---:|---:|---:|
-| 1 | 100 | 52.00 | 96.77 | 17.88 | 0 | 1.138 |
-| 5 | 100 | 95.22 | 143.52 | 50.32 | 0 | 1.163 |
-| 10 | 100 | 193.21 | 267.56 | 49.17 | 0 | 1.159 |
+| 1 | 100 | 58.60 | 71.98 | 17.28 | 0 | 1.064 |
+| 5 | 100 | 99.86 | 135.75 | 48.54 | 0 | 1.099 |
+| 10 | 100 | 202.60 | 318.96 | 46.91 | 0 | 1.244 |
 
 Nguồn: [summary](../evidence/benchmark.json), [raw CSV](../evidence/benchmark-samples.csv). Script sinh báo cáo đối chiếu lại phân vị từ CSV, không chép số mục tiêu. Đây là đo trên một máy có thể chia sẻ CPU/IO với dự án khác; không phải production capacity, open-loop load test hay bằng chứng nhân quả so sánh với các bản cũ.
 
@@ -69,5 +69,3 @@ Nguồn: [summary](../evidence/benchmark.json), [raw CSV](../evidence/benchmark-
 Gateway/host là trusted PEP; khóa client là file; risk model heuristic. Audit/access SQLite single-host, workflow và response audit không atomic, chưa OIDC/Trino/TPM/KMS/outbox phân tán hoặc multi-host failover. Replay tái lập quyết định/obligations, không tái lập business rows hay authorization session/grant lịch sử. Dependency audit không thay thế container image scan, pentest hoặc chứng nhận tuân thủ.
 
 Ảnh browser dùng chứng chỉ client thật và bỏ cảnh báo CA demo ở browser context. Python live/benchmark xác minh CA và hostname đầy đủ. [Ảnh thực nghiệm](../evidence/images/) và [security review](security-review.md) mô tả phạm vi cụ thể. Kết quả ngày 23/10/2026 nằm riêng trong [history](../evidence/history/2026-10-23/README.md), không dùng làm số mới.
-
-Pytest ghi nhận 15 deprecation warnings; không có failure/error/skip trong lượt Windows này. pip-audit khuyến nghị bổ sung hash toàn bộ dependency lock; file hiện tại khóa phiên bản, chưa dùng --require-hashes.

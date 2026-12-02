@@ -1,74 +1,74 @@
 {
-  "executed_at": "2026-11-13T14:02:39.519995+00:00",
+  "executed_at": "2026-12-02T01:20:08.713218+00:00",
   "application_version": "5.1.0",
-  "source_sha256": "9f85738a5121953af22d8f2106b2f204e61e0698ca865c34ce24e64e8d77c7cd",
+  "source_sha256": "81103c6224cb8b6e58ea6da8533c3591aa4a8ad39670a9219d851eb953ef13c1",
   "source_unchanged": true,
   "passed": true,
   "steps": [
     {
       "step": "lint",
       "returncode": 0,
-      "elapsed_seconds": 0.14237770000181627,
+      "elapsed_seconds": 0.14176999999472173,
       "log": "lint.log"
     },
     {
       "step": "pytest",
       "returncode": 0,
-      "elapsed_seconds": 125.52606920000107,
+      "elapsed_seconds": 115.77118780000455,
       "log": "pytest.log"
     },
     {
       "step": "ui-unit",
       "returncode": 0,
-      "elapsed_seconds": 0.08024160000059055,
+      "elapsed_seconds": 0.05474269999831449,
       "log": "ui-unit.log"
     },
     {
       "step": "compose",
       "returncode": 0,
-      "elapsed_seconds": 11.4726926000003,
+      "elapsed_seconds": 23.12589360000129,
       "log": "compose.log"
     },
     {
       "step": "live",
       "returncode": 0,
-      "elapsed_seconds": 4.885628200005158,
+      "elapsed_seconds": 7.009638999996241,
       "log": "live.log"
     },
     {
       "step": "governance",
       "returncode": 0,
-      "elapsed_seconds": 64.1232474999997,
+      "elapsed_seconds": 64.4537421999994,
       "log": "governance.log"
     },
     {
       "step": "backup",
       "returncode": 0,
-      "elapsed_seconds": 8.282014099997468,
+      "elapsed_seconds": 8.425940000000992,
       "log": "backup.log"
     },
     {
       "step": "restore",
       "returncode": 0,
-      "elapsed_seconds": 3.5177096000043093,
+      "elapsed_seconds": 3.965323199998238,
       "log": "restore.log"
     },
     {
       "step": "browser",
       "returncode": 0,
-      "elapsed_seconds": 6.765915099997073,
+      "elapsed_seconds": 6.088615699998627,
       "log": "browser.log"
     },
     {
       "step": "benchmark",
       "returncode": 0,
-      "elapsed_seconds": 11.553184500000498,
+      "elapsed_seconds": 11.944330600003013,
       "log": "benchmark.log"
     },
     {
       "step": "dependency-audit",
       "returncode": 0,
-      "elapsed_seconds": 6.890514400001848,
+      "elapsed_seconds": 3.1826497000001837,
       "log": "dependency-audit.log"
     }
   ],
@@ -173,8 +173,8 @@
     ".github/workflows/verify.yml": "531e312094d468c98722c9b8f704147ff13723daa204941cc735bf8fb615e756",
     "requirements-audit.txt": "7b4acc391ab477d5fedd5d34f8d7c4da0afdae1a6c0643aa0f877220386c75ba",
     "requirements-gateway.txt": "d0e1ba394977b2e631b0ade5b35558949b4b323b40359a155a5cbb7cb34f64cb",
-    "requirements-lock.txt": "5ea1f364ff4c143a17efa237584950058e703cdb0f325d97dc3e1ae4eeeb4cd3",
-    "requirements-runtime.txt": "bcb15c827a74381e8e44942c608fe42130e62a383d46920b34d68e0874929195",
+    "requirements-lock.txt": "f24d27b9b1c1bcf10fa5afcd89545b5671c0bd8cac169701748196faca425e64",
+    "requirements-runtime.txt": "e74b6c67613dab8525954eb5c254c8ea5f6466cdb575c2dc6be9c959850e6349",
     "Dockerfile": "dba54248db962fc63f3158f1a69bb88d44eb6e1d192a5587e3f8f3e65a1f0237",
     "Dockerfile.gateway": "d1d15029af28943ee4591b53c948e40553c3500e46f810496b3650bfc384ee17",
     "compose.gateway.yml": "cf71e1e126644945af083c5ee75ff6a3df40451a40f2e38343fac00a02af71d9",

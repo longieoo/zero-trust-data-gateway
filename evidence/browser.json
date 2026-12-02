@@ -1,5 +1,5 @@
 {
-  "executed_at": "2026-11-13T14:02:21.010Z",
+  "executed_at": "2026-12-02T01:19:53.483Z",
   "browser": "Playwright Chromium",
   "certificate_note": "Browser ignores locally generated server CA errors; client certificate is real. Python E2E verifies server CA.",
   "checks": [

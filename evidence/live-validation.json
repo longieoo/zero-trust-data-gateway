@@ -1,7 +1,7 @@
 {
-  "executed_at": "2026-11-13T14:00:58.299556+00:00",
-  "target": "local abac-complete",
-  "elapsed_seconds": 4.238126500000362,
+  "executed_at": "2026-12-02T01:18:30.522169+00:00",
+  "target": "local abac-portfolio",
+  "elapsed_seconds": 5.833835199999157,
   "passed": 32,
   "checks": [
     {
@@ -54,7 +54,7 @@
       "pass": true,
       "evidence": {
         "http": 200,
-        "request_id": "60125aec-cff6-4af5-9952-01618847c97a",
+        "request_id": "85bf7490-88a2-4199-8d13-4cfc6e023703",
         "decision": "ALLOW",
         "reason_code": "ROLE_PERMISSION",
         "db_queried": true,
@@ -91,7 +91,7 @@
       "pass": true,
       "evidence": {
         "http": 200,
-        "request_id": "e3e11e59-7884-4cf3-a909-3226e7b6e1bf",
+        "request_id": "c9833207-0dc8-4c7b-aff1-7f4f94386ad6",
         "decision": "ALLOW",
         "reason_code": "ROLE_PERMISSION",
         "db_queried": true,
@@ -124,7 +124,7 @@
       "pass": true,
       "evidence": {
         "http": 200,
-        "request_id": "9d979162-0983-497e-a069-b94b669140f5",
+        "request_id": "ed4387a1-7f20-4de7-a422-226c7570acb9",
         "decision": "ALLOW",
         "reason_code": "ROLE_PERMISSION",
         "db_queried": true,
@@ -157,7 +157,7 @@
       "pass": true,
       "evidence": {
         "http": 200,
-        "request_id": "749c2849-c357-43b7-bb5a-83d5815e1166",
+        "request_id": "4579aa9d-0cf7-458a-ac73-fb3ecca7c2ea",
         "decision": "ALLOW",
         "reason_code": "ROLE_PERMISSION",
         "db_queried": true,
@@ -194,7 +194,7 @@
       "pass": true,
       "evidence": {
         "http": 403,
-        "request_id": "c4b6c4c5-2c96-4707-ad44-2b42d12ef9ab",
+        "request_id": "ddd7a925-80e5-4a01-9c37-ebebec581a4f",
         "decision": "DENY",
         "reason_code": "UNTRUSTED_DEVICE",
         "db_queried": false,
@@ -208,7 +208,7 @@
       "pass": true,
       "evidence": {
         "http": 401,
-        "request_id": "2ab62a81-4f01-4e89-9f86-cd72d5547a0b",
+        "request_id": "075ad1bc-7fd5-4e29-967c-645cd87f27b6",
         "decision": "DENY",
         "reason_code": "AUTHENTICATION_FAILED",
         "db_queried": false,
@@ -222,7 +222,7 @@
       "pass": true,
       "evidence": {
         "http": 403,
-        "request_id": "710746b9-c1af-44fa-badd-a7abf656db52",
+        "request_id": "e5b33687-1726-444f-a97c-fc7f5fb96fc5",
         "decision": "DENY",
         "reason_code": "INSUFFICIENT_CLEARANCE",
         "db_queried": false,
@@ -298,7 +298,7 @@
             "limit": 100
           }
         },
-        "evaluated_at": "2026-11-13T14:00:55.251095+00:00",
+        "evaluated_at": "2026-12-02T01:18:26.184752+00:00",
         "policy_revision": "84974de5f75b4cc0a53912dede4aab68fbd15f9575c7b6ca5e966e814467c62f",
         "scope": "decision_only_no_historical_rows",
         "db_queried": false
@@ -328,7 +328,7 @@
         "tenant_id": "demo",
         "records": [
           {
-            "request_id": "710746b9-c1af-44fa-badd-a7abf656db52",
+            "request_id": "e5b33687-1726-444f-a97c-fc7f5fb96fc5",
             "status": "COMPARED",
             "changes": [
               "UNCHANGED"
@@ -353,7 +353,7 @@
             }
           },
           {
-            "request_id": "c4b6c4c5-2c96-4707-ad44-2b42d12ef9ab",
+            "request_id": "ddd7a925-80e5-4a01-9c37-ebebec581a4f",
             "status": "COMPARED",
             "changes": [
               "UNCHANGED"
@@ -376,7 +376,7 @@
             }
           },
           {
-            "request_id": "749c2849-c357-43b7-bb5a-83d5815e1166",
+            "request_id": "4579aa9d-0cf7-458a-ac73-fb3ecca7c2ea",
             "status": "COMPARED",
             "changes": [
               "UNCHANGED"
@@ -445,7 +445,7 @@
             }
           },
           {
-            "request_id": "e3e11e59-7884-4cf3-a909-3226e7b6e1bf",
+            "request_id": "c9833207-0dc8-4c7b-aff1-7f4f94386ad6",
             "status": "COMPARED",
             "changes": [
               "MASK_CHANGED"
@@ -510,7 +510,7 @@
             }
           },
           {
-            "request_id": "60125aec-cff6-4af5-9952-01618847c97a",
+            "request_id": "85bf7490-88a2-4199-8d13-4cfc6e023703",
             "status": "COMPARED",
             "changes": [
               "UNCHANGED"
@@ -579,7 +579,7 @@
             }
           },
           {
-            "request_id": "07dcf336-27be-42c8-a5d5-2d1197540516",
+            "request_id": "df7f20ff-037b-490a-b5bf-e5d4ab1d8114",
             "status": "COMPARED",
             "changes": [
               "UNCHANGED"
@@ -648,7 +648,7 @@
             }
           },
           {
-            "request_id": "fe138690-0874-4fec-8349-dab231fc5e1b",
+            "request_id": "acea35c8-8779-432f-b356-4eb14168cae3",
             "status": "COMPARED",
             "changes": [
               "UNCHANGED"
@@ -717,7 +717,7 @@
             }
           },
           {
-            "request_id": "a4dd874b-395d-48e7-a66f-9067ba7b0fad",
+            "request_id": "f5ed5d91-c7f5-4cd4-9ff9-10c91efd0f4d",
             "status": "COMPARED",
             "changes": [
               "UNCHANGED"
@@ -786,7 +786,7 @@
             }
           },
           {
-            "request_id": "7944e0d6-ef23-44d0-ac91-8c4dba503bcf",
+            "request_id": "22d3c1cc-2b6c-4a5a-81cd-29b582a7b31b",
             "status": "COMPARED",
             "changes": [
               "UNCHANGED"
@@ -855,7 +855,7 @@
             }
           },
           {
-            "request_id": "1074744a-2148-4acb-b022-a8ff5f183dd3",
+            "request_id": "f6710ec2-6586-4789-a0eb-5e051018221a",
             "status": "COMPARED",
             "changes": [
               "UNCHANGED"
@@ -924,7 +924,7 @@
             }
           },
           {
-            "request_id": "248b0177-19be-4a43-bbdf-170990457606",
+            "request_id": "dfe6dcc5-7a25-43f2-85ab-3f286828eccf",
             "status": "COMPARED",
             "changes": [
               "UNCHANGED"
@@ -993,7 +993,7 @@
             }
           },
           {
-            "request_id": "3982a704-b500-4216-9c99-55b69eec79b5",
+            "request_id": "7d368eb1-3f63-4a4c-86cc-37d6f2f11e59",
             "status": "COMPARED",
             "changes": [
               "UNCHANGED"
@@ -1062,7 +1062,7 @@
             }
           },
           {
-            "request_id": "eeaf486b-f299-4f65-acad-b8bd472c95c3",
+            "request_id": "7e62a820-38db-49b3-8ed2-b9c3b5b6a372",
             "status": "COMPARED",
             "changes": [
               "UNCHANGED"
@@ -1131,7 +1131,7 @@
             }
           },
           {
-            "request_id": "94a2db9d-a52b-4965-a730-bb5a6a6308c7",
+            "request_id": "f3202d60-7cf8-4d0b-a5c3-439ae5616875",
             "status": "COMPARED",
             "changes": [
               "UNCHANGED"
@@ -1200,7 +1200,7 @@
             }
           },
           {
-            "request_id": "63306b02-ab5f-4a30-9159-2de472763c31",
+            "request_id": "44ca6781-fe6a-418c-8b0b-e46372f28558",
             "status": "COMPARED",
             "changes": [
               "UNCHANGED"
@@ -1269,7 +1269,7 @@
             }
           },
           {
-            "request_id": "471d49ab-6061-4c0e-b33c-542ceb318c60",
+            "request_id": "873978c0-c3fa-4bc3-b077-9fc2cfb88547",
             "status": "COMPARED",
             "changes": [
               "UNCHANGED"
@@ -1338,7 +1338,7 @@
             }
           },
           {
-            "request_id": "414ee493-e21f-4ae4-9615-8c46e196778c",
+            "request_id": "f1e52981-c5b7-4299-b2ee-1302b6d92d5a",
             "status": "COMPARED",
             "changes": [
               "UNCHANGED"
@@ -1407,7 +1407,7 @@
             }
           },
           {
-            "request_id": "6624e988-b996-4759-b04b-4b90e2c71784",
+            "request_id": "e42a70c8-38a8-4db4-a3ac-b0138d0ef26a",
             "status": "COMPARED",
             "changes": [
               "UNCHANGED"
@@ -1476,7 +1476,7 @@
             }
           },
           {
-            "request_id": "a97a6e11-869b-4b87-b5f7-6cf3dc656e91",
+            "request_id": "53395011-e614-4ea8-8a68-4cc4d5c51a85",
             "status": "COMPARED",
             "changes": [
               "UNCHANGED"
@@ -1545,7 +1545,7 @@
             }
           },
           {
-            "request_id": "7120afa0-b200-46c8-a592-5239d729ccce",
+            "request_id": "51cb51ed-6503-47ec-8754-7ba02b6a08f2",
             "status": "COMPARED",
             "changes": [
               "UNCHANGED"
@@ -1614,7 +1614,7 @@
             }
           },
           {
-            "request_id": "4de9a720-aa68-48e2-81b6-1cb0fa63bc4e",
+            "request_id": "243f08af-f318-4cef-b44e-b712f66e1da1",
             "status": "COMPARED",
             "changes": [
               "UNCHANGED"
@@ -1683,7 +1683,7 @@
             }
           },
           {
-            "request_id": "2ea49e41-2e7b-4e01-9e6c-b027c0ee7a52",
+            "request_id": "aad01113-46c0-49d5-ac0d-a7e63656a285",
             "status": "COMPARED",
             "changes": [
               "UNCHANGED"
@@ -1752,7 +1752,7 @@
             }
           },
           {
-            "request_id": "dd8f9209-70d6-4466-97eb-45657e539cc4",
+            "request_id": "04167e73-f2be-4351-83eb-80e421b39f74",
             "status": "COMPARED",
             "changes": [
               "UNCHANGED"
@@ -1821,7 +1821,7 @@
             }
           },
           {
-            "request_id": "dae05328-9d5e-406c-a9e9-34e9c593b319",
+            "request_id": "ebe4d0e7-5d11-4954-90d7-6fe32fb0d268",
             "status": "COMPARED",
             "changes": [
               "UNCHANGED"
@@ -1890,7 +1890,7 @@
             }
           },
           {
-            "request_id": "23e9cf73-b70a-4e71-bc62-9aad8357278b",
+            "request_id": "948389cf-3ed4-4121-ac64-25171cc53e29",
             "status": "COMPARED",
             "changes": [
               "UNCHANGED"
@@ -1959,7 +1959,7 @@
             }
           },
           {
-            "request_id": "c4b475b3-e863-497b-aca0-ecfe5eb55d35",
+            "request_id": "eb7aa6b0-b9d8-437b-bd6d-4d1a3fa71fdb",
             "status": "COMPARED",
             "changes": [
               "UNCHANGED"
@@ -2028,7 +2028,7 @@
             }
           },
           {
-            "request_id": "d62a9608-3190-489b-be39-b29ee0e1f6a9",
+            "request_id": "694cc1cc-55de-48fb-b723-45416af3eef7",
             "status": "COMPARED",
             "changes": [
               "UNCHANGED"
@@ -2097,7 +2097,7 @@
             }
           },
           {
-            "request_id": "2245a0b5-9c68-4c6e-9c21-041d2250450e",
+            "request_id": "f6b8dacf-e481-4398-8670-70861bd49645",
             "status": "COMPARED",
             "changes": [
               "UNCHANGED"
@@ -2166,7 +2166,7 @@
             }
           },
           {
-            "request_id": "e7562efb-78e5-41bb-9866-51dd3228b5d2",
+            "request_id": "d987aef2-e171-49c4-9356-4833c0ec91bd",
             "status": "COMPARED",
             "changes": [
               "UNCHANGED"
@@ -2235,7 +2235,7 @@
             }
           },
           {
-            "request_id": "6ed1aeb6-95d5-4b45-9626-6ee21bce4704",
+            "request_id": "2a8b75d1-9f21-4326-995a-510555415e8e",
             "status": "COMPARED",
             "changes": [
               "UNCHANGED"
@@ -2325,7 +2325,7 @@
       "pass": true,
       "evidence": {
         "http": 200,
-        "request_id": "7a53b218-afc4-42c2-9d4b-862357f6f9cf",
+        "request_id": "375123f5-808a-46e9-a16a-d3d759cc25ee",
         "decision": "ALLOW",
         "reason_code": "ROLE_PERMISSION",
         "db_queried": true,
@@ -2362,7 +2362,7 @@
       "pass": true,
       "evidence": {
         "http": 503,
-        "request_id": "d46e06be-9ced-458d-b8a3-93a1ccac7c0a",
+        "request_id": "6f0e715d-bc22-405b-b5a0-c0cf98268015",
         "decision": "DENY",
         "reason_code": "INVALID_POLICY",
         "db_queried": false,
@@ -2376,7 +2376,7 @@
       "pass": true,
       "evidence": {
         "http": 200,
-        "request_id": "3bd103a6-753f-4680-8ee4-28f77e6529eb",
+        "request_id": "241fc256-6253-415d-8fb4-f5c5dda6ab1b",
         "decision": "ALLOW",
         "reason_code": "ROLE_PERMISSION",
         "db_queried": true,
@@ -2409,7 +2409,7 @@
       "pass": true,
       "evidence": {
         "http": 503,
-        "request_id": "26dce99c-f6f2-432d-9a8f-d9f431a51346",
+        "request_id": "f83315a5-756e-4b88-98ec-37dd651a0583",
         "decision": "DENY",
         "reason_code": "OPA_UNAVAILABLE",
         "db_queried": false,
@@ -2423,7 +2423,7 @@
       "pass": true,
       "evidence": {
         "http": 200,
-        "request_id": "8fa1ee58-5aff-46ad-ac1b-9af8be32e8ae",
+        "request_id": "748c8b41-e3f6-4640-a5ff-5a60eaaf75ba",
         "decision": "ALLOW",
         "reason_code": "ROLE_PERMISSION",
         "db_queried": true,
@@ -2467,7 +2467,7 @@
       "pass": true,
       "evidence": {
         "http": 401,
-        "request_id": "6c4a2492-0a3c-4a09-a35c-392e302ab5ef",
+        "request_id": "2c392591-443e-4a70-a90c-59476aaaf8b2",
         "decision": "DENY",
         "reason_code": "AUTHENTICATION_FAILED",
         "db_queried": false,
@@ -2570,7 +2570,7 @@
       "name": "two independent session clients observe revocation",
       "pass": true,
       "evidence": {
-        "revoke_and_read_ms": 3.5335299999132985,
+        "revoke_and_read_ms": 3.426833999583323,
         "scope": "two_store_instances_not_two_gateway_replicas"
       }
     },

@@ -15,6 +15,8 @@
 
 ![Zero Trust Data Gateway v5.1.0 Web UI Showcase](docs/images/showcase/01-analyst-rls-ddm.png)
 
+> 📄 **Complete Project Report v5.1.0 (PTIT — Group 9):** [View PDF Report (24 pages, Vietnamese)](docs/report/Bao_cao_Zero_Trust_Data_Gateway_v5.1.0.pdf) · [Download Word (.docx)](docs/report/Bao_cao_Zero_Trust_Data_Gateway_v5.1.0.docx) · [Verification Summary `2026-12-02`](docs/portfolio-results.md)
+
 <details>
 <summary><strong>Quick Table of Contents</strong></summary>
 
@@ -137,6 +139,13 @@ curl --cacert .gateway/tls/ca.crt https://127.0.0.1:28443/health
 # {"version":"5.1.0","opa_ready":true,"database_ready":true,"policy_ready":true,"audit_ready":true,"session_ready":true,"access_ready":true,"policy_revision":"..."}
 ```
 
+<details>
+<summary>View live Terminal evidence: mTLS Health &amp; Bearer JWT Login (RFC 8705)</summary>
+
+![Live terminal capture of mTLS health and JWT login](docs/images/terminal/01-mtls-health-login.png)
+
+</details>
+
 ### 3. Export Browser Certificate (`.p12`) & Stop Deployment
 
 ```bash
@@ -183,6 +192,13 @@ All scenarios below are verified by automated suites in [evidence/live-validatio
   * `admin` (`demo`) reads both `marketing` and `risk` rows within `demo`; `beta_admin` sees only `beta`; `X-Tenant-ID` override attempts are ignored ([live JSON](evidence/live-validation.json)):
   ![Tenant admin unmasked customer view](docs/images/showcase/02-admin-unmasked.png)
 
+<details>
+<summary>View live Terminal evidence: Multi-Tenant Isolation (demo/beta), Force RLS &amp; SQL Masking</summary>
+
+![Live terminal capture of multi-tenant isolation and SQL masking](docs/images/terminal/02-multitenant-rls-ddm.png)
+
+</details>
+
 ---
 
 ### Scenario 2: Device mTLS, Certificate-Bound Tokens (`RFC 8705`) & Header Anti-Spoofing
@@ -196,6 +212,13 @@ All scenarios below are verified by automated suites in [evidence/live-validatio
   ```json
   {"http": 401, "decision": "DENY", "reason_code": "AUTHENTICATION_FAILED", "db_queried": false}
   ```
+
+<details>
+<summary>View live Terminal evidence: RFC 8705 Token Binding &amp; Header Anti-Spoofing</summary>
+
+![Live terminal capture of RFC 8705 token binding and header anti-spoofing](docs/images/terminal/03-token-binding-spoofing.png)
+
+</details>
 
 ---
 
@@ -216,6 +239,14 @@ All scenarios below are verified by automated suites in [evidence/live-validatio
   ```json
   {"http": 403, "decision": "DENY", "reason_code": "INSUFFICIENT_CLEARANCE", "db_queried": false}
   ```
+  ![Web UI rejecting financial access with INSUFFICIENT_CLEARANCE](docs/images/showcase/08-insufficient-clearance.png)
+
+<details>
+<summary>View live Terminal evidence: ABAC Deny-Overrides, Clearance Isolation &amp; Input Validation</summary>
+
+![Live terminal capture of ABAC deny-overrides and strict validation](docs/images/terminal/04-abac-conflicts-validation.png)
+
+</details>
 
 ---
 
@@ -226,6 +257,17 @@ All scenarios below are verified by automated suites in [evidence/live-validatio
 * **Observed evidence:** Catalog displays `production` approval requirement; requests progress through `PENDING` → `APPROVED` (by `data_owner`) → `REVOKED` / real 60s expiry (`403 ACCESS_APPROVAL_REQUIRED`, [full screenshot](evidence/images/07-access-request-pending.png)):
 
 ![Data catalog and time-bound access governance](docs/images/showcase/05-access-governance.png)
+
+  * After independent approval by `data_owner` within `demo`, `engineer` successfully reads `production` with active `grant_id` and expiration metadata:
+
+![Engineer reading production after data_owner approval](docs/images/showcase/09-production-approved.png)
+
+<details>
+<summary>View live Terminal evidence: Access Governance Lifecycle &amp; Bound Keyset Pagination</summary>
+
+![Live terminal capture of access governance lifecycle and keyset cursor protection](docs/images/terminal/05-governance-pagination.png)
+
+</details>
 
 ---
 
@@ -271,24 +313,31 @@ All scenarios below are verified by automated suites in [evidence/live-validatio
 
 * **Security challenge:** Prove that business tables, shared sessions, PKI material, signed releases, and encrypted audit/access stores can be backed up and verified in isolation without touching live volumes.
 * **Defense mechanism:** `scripts/backup_restore.py` pauses only the project's proxy/gateway briefly, writes an AES-GCM archive (`pg_dump` + SQLite WAL + runtime config), restores into a fresh directory, and validates PostgreSQL inside a `--network none` container.
-* **Observed evidence ([evidence/recovery.json](evidence/recovery.json)):** **34 verified files**, **2,003** `customers` rows, **3/3 tables** with `FORCE RLS`, **0 rows** returned without RLS context, SQLite integrity `ok`, and **818 encrypted audit snapshots** authenticated and decrypted cleanly.
+* **Observed evidence ([evidence/recovery.json](evidence/recovery.json)):** **31 verified files**, **2,003** `customers` rows, **3/3 tables** with `FORCE RLS`, **0 rows** returned without RLS context, SQLite integrity `ok`, and **390 encrypted audit snapshots** authenticated and decrypted cleanly.
+
+<details>
+<summary>View live Terminal evidence: Fail-Closed (503 OPA Outage), Decision Replay &amp; Isolated Restore</summary>
+
+![Live terminal capture of fail-closed outage handling, decision replay, and isolated restore](docs/images/terminal/06-failclosed-replay-recovery.png)
+
+</details>
 
 ---
 
 ## 6. Verification Gate & Local Benchmark Results
 
-### 1. Final Gate Summary (`2026-11-13`)
+### 1. Final Gate Summary (`2026-12-02`)
 
-`python -m scripts.verify_release` completed **11/11 steps (exit 0)** against unchanged fingerprint `source_sha256 = 9f85738a5121953af22d8f2106b2f204e61e0698ca865c34ce24e64e8d77c7cd`:
+`python -m scripts.verify_release` completed **11/11 steps (exit 0)** against unchanged fingerprint `source_sha256 = 81103c6224cb8b6e58ea6da8533c3591aa4a8ad39670a9219d851eb953ef13c1`:
 
 | Verification Suite | Outcome | Raw Artifact |
 |---|---|---|
-| **Python + Real OPA `1.4.2`** | **359 passed**, 0 failed/error, 0 platform skip (`122.992s`) | [evidence/pytest.xml](evidence/pytest.xml) |
+| **Python + Real OPA `1.4.2`** | **359 passed**, 0 failed/error, 0 platform skip (`114.021s`) | [evidence/pytest.xml](evidence/pytest.xml) |
 | **Node UI Session Unit Tests** | **PASS** (`exit 0`) | [tests/ui/gateway_session.cjs](tests/ui/gateway_session.cjs) |
-| **Live Docker E2E (mTLS, RLS, Releases, Recovery)** | **32 / 32 PASS** (`4.238s`) | [evidence/live-validation.json](evidence/live-validation.json) |
-| **Governance, 60s Real Expiry & Pagination** | **22 / 22 PASS** (`63.448s`) | [evidence/governance.json](evidence/governance.json) |
+| **Live Docker E2E (mTLS, RLS, Releases, Recovery)** | **32 / 32 PASS** (`5.834s`) | [evidence/live-validation.json](evidence/live-validation.json) |
+| **Governance, 60s Real Expiry & Pagination** | **22 / 22 PASS** (`63.407s`) | [evidence/governance.json](evidence/governance.json) |
 | **Playwright Chromium (Real Client Cert)** | **10 / 10 PASS** | [evidence/browser.json](evidence/browser.json) |
-| **Encrypted Backup & Isolated Restore** | **34 files**, `2,003` rows, **818** snapshots OK | [evidence/recovery.json](evidence/recovery.json) |
+| **Encrypted Backup & Isolated Restore** | **31 files**, `2,003` rows, **390** snapshots OK | [evidence/recovery.json](evidence/recovery.json) |
 | **Python Dependency Audit (`pip-audit`)** | **64 packages**, **0 known CVEs** | [evidence/dependency-audit.json](evidence/dependency-audit.json) |
 
 ![v5.1.0 Verification Gate Summary](docs/images/charts/verification-gate-summary.png)
@@ -301,17 +350,17 @@ Measured via `python -m scripts.benchmark_portfolio` (CA-verified HTTPS, `analys
 
 | Concurrent Clients | Measured Samples | $P_{50}$ Latency (ms) | $P_{95}$ Latency (ms) | Throughput (RPS) | Errors | OPA Eval $P_{50}$ (ms) |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| **1** | 100 | **52.00** | 96.77 | 17.88 | 0 | **1.138** |
-| **5** | 100 | **95.22** | 143.52 | **50.32** | 0 | **1.163** |
-| **10** | 100 | **193.21** | 267.56 | 49.17 | 0 | **1.159** |
+| **1** | 100 | **58.60** | 71.98 | 17.28 | 0 | **1.064** |
+| **5** | 100 | **99.86** | 135.75 | **48.54** | 0 | **1.099** |
+| **10** | 100 | **202.60** | 318.96 | 46.91 | 0 | **1.244** |
 
 ![Benchmark Latency and Throughput](docs/images/charts/benchmark-latency-rps.png)
 
 ![Benchmark 300-Sample Distribution](docs/images/charts/benchmark-samples-profile.png)
 
 **Observations ([benchmark.json](evidence/benchmark.json) & [benchmark-samples.csv](evidence/benchmark-samples.csv)):**
-* **OPA stays flat at ~1.15 ms:** At 12 enterprise rules, OPA accounts for only **~0.6%–2.2%** of end-to-end request latency across all concurrency levels.
-* **Durability trade-off:** Enforcing per-request PostgreSQL session checks, signed release validation, and 3-phase SQLite WAL (`synchronous=FULL`) audit persistence caps single-host throughput around **~50 RPS** while maintaining **0% errors (`0/300`)**.
+* **OPA stays flat at ~1.06–1.24 ms:** At 12 enterprise rules, OPA accounts for only **~0.6%–1.8%** of end-to-end request latency across all concurrency levels.
+* **Durability trade-off:** Enforcing per-request PostgreSQL session checks, signed release validation, and 3-phase SQLite WAL (`synchronous=FULL`) audit persistence caps single-host throughput around **~48.5 RPS** while maintaining **0% errors (`0/300`)**.
 * **Scope caveat:** Measurements are single-host closed-loop runs on a shared workstation, not a multi-node production capacity claim.
 
 ---
@@ -395,7 +444,7 @@ zero-trust-data-gateway/
 ├── ui/                             # Zero-dependency Web UI & optional Streamlit research lab
 ├── benchmark/                      # Policy generator & benchmark oracle
 ├── data/                           # Synthetic research fixtures
-├── docs/                           # Architecture, runbook, API reference, results & charts
+├── docs/                           # Architecture, runbooks, API ref, full report (.docx/.pdf), showcase, terminal & charts
 ├── evidence/                       # Verified v5.1.0 artifacts (JSON, XML, CSV, PNG)
 ├── .gateway.example/               # Secret-free runtime directory blueprint
 ├── .github/workflows/verify.yml    # GitHub Actions verification workflow
@@ -417,6 +466,7 @@ zero-trust-data-gateway/
 
 ## 11. Deep-Dive Documentation & References
 
+* **Complete Project Report (Group 9 — PTIT 2026):** [Full Report PDF (24 pages, Vietnamese)](docs/report/Bao_cao_Zero_Trust_Data_Gateway_v5.1.0.pdf) · [Editable Word (.docx)](docs/report/Bao_cao_Zero_Trust_Data_Gateway_v5.1.0.docx)
 * **Project Docs:** [Architecture & Threat Model](docs/portfolio-architecture.md) · [Demo & Operations Runbook](docs/portfolio-demo.md) · [Backup & Restore](docs/operations.md) · [API Reference](docs/api-reference.md) · [Verification Results](docs/portfolio-results.md) · [Security Review](docs/security-review.md) · [CHANGELOG](CHANGELOG.md) · [SECURITY](SECURITY.md) · [CONTRIBUTING](CONTRIBUTING.md) · [Evidence Index](evidence/README.md)
 * **Standards:** [NIST SP 800-207](https://csrc.nist.gov/publications/detail/sp/800-207/final) · [NIST SP 800-162](https://csrc.nist.gov/publications/detail/sp/800-162/final) · [RFC 8705](https://datatracker.ietf.org/doc/html/rfc8705) · [PostgreSQL 16 RLS](https://www.postgresql.org/docs/16/ddl-rowsecurity.html) · [OPA Docs](https://www.openpolicyagent.org/docs)
 * **Academic Context:** Data Security coursework project at PTIT (Posts and Telecommunications Institute of Technology, Faculty of Telecommunications 1, Department of Data Engineering — Group 9, 2026).

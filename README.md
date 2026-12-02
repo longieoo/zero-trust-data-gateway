@@ -15,6 +15,8 @@
 
 ![Giao diện Web UI Zero Trust Data Gateway v5.1.0](docs/images/showcase/01-analyst-rls-ddm.png)
 
+> 📄 **Báo cáo Đồ án Hoàn chỉnh v5.1.0 (PTIT — Nhóm 9):** [Xem bản PDF (24 trang)](docs/report/Bao_cao_Zero_Trust_Data_Gateway_v5.1.0.pdf) · [Tải bản Word (.docx)](docs/report/Bao_cao_Zero_Trust_Data_Gateway_v5.1.0.docx) · [Kết quả kiểm chứng `2026-12-02`](docs/portfolio-results.md)
+
 <details>
 <summary><strong>Mục lục nhanh</strong></summary>
 
@@ -139,6 +141,13 @@ curl --cacert .gateway/tls/ca.crt https://127.0.0.1:28443/health
 # {"version":"5.1.0","opa_ready":true,"database_ready":true,"policy_ready":true,"audit_ready":true,"session_ready":true,"access_ready":true,"policy_revision":"..."}
 ```
 
+<details>
+<summary>Xem minh chứng Terminal thực tế: mTLS Health &amp; Đăng nhập cấp Bearer JWT (RFC 8705)</summary>
+
+![Minh chứng Terminal kiểm tra Health mTLS và đăng nhập cấp JWT](docs/images/terminal/01-mtls-health-login.png)
+
+</details>
+
 ### 3. Xuất chứng chỉ trình duyệt (`.p12`) & truy cập Web UI
 
 ```bash
@@ -187,6 +196,13 @@ Toàn bộ các kịch bản dưới đây được xác thực tự động tro
   * `admin` (`demo`) xem đầy đủ phòng `marketing` và `risk` trong `demo` khi chưa bật mask admin; `beta_admin` chỉ thấy dữ liệu `beta`; client chèn `X-Tenant-ID: beta` không đổi được scope ([chi tiết](evidence/live-validation.json)):
   ![Admin tenant demo xem đầy đủ các phòng ban trong tenant của mình](docs/images/showcase/02-admin-unmasked.png)
 
+<details>
+<summary>Xem minh chứng Terminal: Cô lập Multi-Tenant (demo/beta), Force RLS &amp; SQL Masking</summary>
+
+![Minh chứng Terminal cô lập Multi-Tenant và che cột SQL](docs/images/terminal/02-multitenant-rls-ddm.png)
+
+</details>
+
 ---
 
 ### Kịch bản 2: Xác thực thiết bị mTLS, Ràng buộc Token (`RFC 8705`) & Chống giả mạo Header
@@ -200,6 +216,13 @@ Toàn bộ các kịch bản dưới đây được xác thực tự động tro
   ```json
   {"http": 401, "decision": "DENY", "reason_code": "AUTHENTICATION_FAILED", "db_queried": false}
   ```
+
+<details>
+<summary>Xem minh chứng Terminal: RFC 8705 Token Binding &amp; Chống giả mạo Header</summary>
+
+![Minh chứng Terminal RFC 8705 Token Binding và chặn giả mạo header](docs/images/terminal/03-token-binding-spoofing.png)
+
+</details>
 
 ---
 
@@ -220,6 +243,14 @@ Toàn bộ các kịch bản dưới đây được xác thực tự động tro
   ```json
   {"http": 403, "decision": "DENY", "reason_code": "INSUFFICIENT_CLEARANCE", "db_queried": false}
   ```
+  ![Web UI từ chối truy cập bảng financial với INSUFFICIENT_CLEARANCE](docs/images/showcase/08-insufficient-clearance.png)
+
+<details>
+<summary>Xem minh chứng Terminal: Xung đột ABAC Deny-Overrides, Clearance &amp; Strict Input Validation</summary>
+
+![Minh chứng Terminal xung đột ABAC và kiểm tra tham số đầu vào](docs/images/terminal/04-abac-conflicts-validation.png)
+
+</details>
 
 ---
 
@@ -230,7 +261,16 @@ Toàn bộ các kịch bản dưới đây được xác thực tự động tro
 * **Minh chứng thực nghiệm:**
   * Danh mục dữ liệu (`GET /api/v1/catalog`) hiển thị `production` cần phê duyệt thêm; gửi yêu cầu thành công (`HTTP 201 PENDING`), duyệt độc lập bởi `data_owner` (`APPROVED`), thu hồi tức thì (`REVOKED`) và kiểm tra hết hạn thật sau 60 giây trả về `HTTP 403 ACCESS_APPROVAL_REQUIRED` ([ảnh đầy đủ](evidence/images/07-access-request-pending.png)):
   ![Danh mục dữ liệu và quy trình yêu cầu truy cập có thời hạn](docs/images/showcase/05-access-governance.png)
+  * Sau khi `data_owner` phê duyệt hợp lệ trong cùng tenant `demo`, `engineer` truy cập thành công bảng `production` kèm metadata `grant_id` và thời hạn hiệu lực:
+  ![Engineer đọc thành công bảng production sau khi được data_owner phê duyệt](docs/images/showcase/09-production-approved.png)
   * Dù đã được phê duyệt trên `financial`, yêu cầu từ user không đủ clearance vẫn bị ABAC chặn (`403 INSUFFICIENT_CLEARANCE`, `db_queried: false`).
+
+<details>
+<summary>Xem minh chứng Terminal: Vòng đời Access Governance &amp; Chống lạm dụng Keyset Cursor</summary>
+
+![Minh chứng Terminal vòng đời phê duyệt truy cập và keyset cursor](docs/images/terminal/05-governance-pagination.png)
+
+</details>
 
 ---
 
@@ -278,24 +318,31 @@ Toàn bộ các kịch bản dưới đây được xác thực tự động tro
 
 * **Vấn đề an ninh:** Dữ liệu kinh doanh, phiên, khóa PKI và lịch sử kiểm toán mã hóa phải sao lưu đồng bộ và chứng minh khôi phục được mà không đụng chạm hay ghi đè volume đang chạy.
 * **Cơ chế bảo vệ:** `scripts/backup_restore.py` tạm dừng ngắn proxy/Gateway của đúng Compose project, đóng gói mã hóa **AES-GCM** (`pg_dump` custom + SQLite WAL + PKI/signed releases), sau đó khôi phục vào thư mục mới và kiểm tra PostgreSQL trong container `--network none`.
-* **Minh chứng thực nghiệm:** Kiểm chứng tại [evidence/recovery.json](evidence/recovery.json): **34 file** xác thực SHA-256 thành công, **2.003** dòng `customers`, **3/3 bảng** bật `FORCE RLS`, truy vấn thiếu context trả **0 dòng**, SQLite integrity `ok` với **818 snapshot kiểm toán** được xác thực & giải mã thành công.
+* **Minh chứng thực nghiệm:** Kiểm chứng tại [evidence/recovery.json](evidence/recovery.json): **31 file** xác thực SHA-256 thành công, **2.003** dòng `customers`, **3/3 bảng** bật `FORCE RLS`, truy vấn thiếu context trả **0 dòng**, SQLite integrity `ok` với **390 snapshot kiểm toán** được xác thực & giải mã thành công.
+
+<details>
+<summary>Xem minh chứng Terminal: Fail-Closed (503 OPA Outage), Decision Replay &amp; Isolated Restore</summary>
+
+![Minh chứng Terminal Fail-Closed, Decision Replay và Isolated Restore](docs/images/terminal/06-failclosed-replay-recovery.png)
+
+</details>
 
 ---
 
 ## 6. Kết quả kiểm chứng tổng thể & Định lượng Benchmark
 
-### 1. Tổng hợp Cổng Xác minh Toàn trình (`Final Gate — 2026-11-13`)
+### 1. Tổng hợp Cổng Xác minh Toàn trình (`Final Gate — 2026-12-02`)
 
-Lần chạy `python -m scripts.verify_release` gần nhất xác nhận **11/11 bước exit 0** với mã băm toàn bộ mã nguồn/cấu hình `source_sha256 = 9f85738a5121953af22d8f2106b2f204e61e0698ca865c34ce24e64e8d77c7cd` (`source_unchanged: true`):
+Lần chạy `python -m scripts.verify_release` gần nhất xác nhận **11/11 bước exit 0** với mã băm toàn bộ mã nguồn/cấu hình `source_sha256 = 81103c6224cb8b6e58ea6da8533c3591aa4a8ad39670a9219d851eb953ef13c1` (`source_unchanged: true`):
 
 | Hạng mục kiểm chứng | Kết quả thực thi | Minh chứng gốc |
 |---|---|---|
-| **Python + OPA `1.4.2` thật** | **359 passed**, 0 failed/error, 0 platform skip (`122.992s`) | [evidence/pytest.xml](evidence/pytest.xml) |
+| **Python + OPA `1.4.2` thật** | **359 passed**, 0 failed/error, 0 platform skip (`114.021s`) | [evidence/pytest.xml](evidence/pytest.xml) |
 | **Node UI Session Unit Tests** | **PASS** (`exit 0`) | [tests/ui/gateway_session.cjs](tests/ui/gateway_session.cjs) |
-| **Live Docker E2E (mTLS, RLS, Signed Releases, Fail-Closed)** | **32 / 32 PASS** (`4.238s`) | [evidence/live-validation.json](evidence/live-validation.json) |
-| **Access Governance, Real 60s Expiry & Pagination** | **22 / 22 PASS** (`63.448s`) | [evidence/governance.json](evidence/governance.json) |
+| **Live Docker E2E (mTLS, RLS, Signed Releases, Fail-Closed)** | **32 / 32 PASS** (`5.834s`) | [evidence/live-validation.json](evidence/live-validation.json) |
+| **Access Governance, Real 60s Expiry & Pagination** | **22 / 22 PASS** (`63.407s`) | [evidence/governance.json](evidence/governance.json) |
 | **Trình duyệt thật (Playwright Chromium + Client Cert)** | **10 / 10 PASS** | [evidence/browser.json](evidence/browser.json) |
-| **Sao lưu Mã hóa & Khôi phục Cô lập (`--network none`)** | **34 files**, `2.003` rows, **818** snapshots xác thực OK | [evidence/recovery.json](evidence/recovery.json) |
+| **Sao lưu Mã hóa & Khôi phục Cô lập (`--network none`)** | **31 files**, `2.003` rows, **390** snapshots xác thực OK | [evidence/recovery.json](evidence/recovery.json) |
 | **Dependency Audit (`pip-audit` trên lockfile)** | **64 packages**, **0 lỗ hổng** đã biết tại thời điểm quét | [evidence/dependency-audit.json](evidence/dependency-audit.json) |
 
 ![Tổng hợp kết quả cổng xác minh toàn trình v5.1.0](docs/images/charts/verification-gate-summary.png)
@@ -308,17 +355,17 @@ Thử nghiệm đo tải vòng kín (**closed-loop HTTPS**, xác thực CA & hos
 
 | Mức đồng thời (`concurrency`) | Số mẫu đo | Độ trễ $P_{50}$ (ms) | Độ trễ $P_{95}$ (ms) | Thông lượng thực tế (RPS) | Lỗi | OPA Eval $P_{50}$ (ms) |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| **1** | 100 | **52.00** | 96.77 | 17.88 | 0 | **1.138** |
-| **5** | 100 | **95.22** | 143.52 | **50.32** | 0 | **1.163** |
-| **10** | 100 | **193.21** | 267.56 | 49.17 | 0 | **1.159** |
+| **1** | 100 | **58.60** | 71.98 | 17.28 | 0 | **1.064** |
+| **5** | 100 | **99.86** | 135.75 | **48.54** | 0 | **1.099** |
+| **10** | 100 | **202.60** | 318.96 | 46.91 | 0 | **1.244** |
 
 ![Biểu đồ độ trễ P50 P95 và thông lượng RPS](docs/images/charts/benchmark-latency-rps.png)
 
 ![Phân bố 300 mẫu đo độ trễ và thời gian đánh giá OPA](docs/images/charts/benchmark-samples-profile.png)
 
 **Nhận xét kỹ thuật từ dữ liệu thô ([benchmark.json](evidence/benchmark.json) & [benchmark-samples.csv](evidence/benchmark-samples.csv)):**
-* **OPA không phải nút thắt ở cấu hình 12 chính sách chuẩn:** Độ trễ đánh giá OPA giữ phẳng quanh **1.14–1.16 ms** xuyên suốt cả 3 mức đồng thời (chỉ chiếm **~0.6%–2.2%** độ trễ toàn trình).
-* **Đánh đổi của cơ chế bền vững (Durable Audit & Shared Sessions):** Việc bổ sung xác thực session qua PostgreSQL, kiểm tra chữ ký release, và ghi 3 pha audit vào SQLite WAL (`synchronous=FULL`) làm thông lượng bão hòa quanh **~50 RPS** ở tải đồng thời cao trên một host đơn lẻ — đổi lại đảm bảo **0% lỗi** (`0/300`) và không đánh mất bằng chứng kiểm toán.
+* **OPA không phải nút thắt ở cấu hình 12 chính sách chuẩn:** Độ trễ đánh giá OPA giữ phẳng quanh **1.06–1.24 ms** xuyên suốt cả 3 mức đồng thời (chỉ chiếm **~0.6%–1.8%** độ trễ toàn trình).
+* **Đánh đổi của cơ chế bền vững (Durable Audit & Shared Sessions):** Việc bổ sung xác thực session qua PostgreSQL, kiểm tra chữ ký release, và ghi 3 pha audit vào SQLite WAL (`synchronous=FULL`) làm thông lượng bão hòa quanh **~48.5 RPS** ở tải đồng thời cao trên một host đơn lẻ — đổi lại đảm bảo **0% lỗi** (`0/300`) và không đánh mất bằng chứng kiểm toán.
 * **Lưu ý phạm vi:** Đây là phép đo trên một máy cục bộ có thể chia sẻ CPU/IO với tác vụ khác, không phải ước lượng sức tải production hay kết quả open-loop trên cụm đa nút.
 
 ---
@@ -425,7 +472,7 @@ zero-trust-data-gateway/
 │   └── streamlit_app.py            # Giao diện lab mô phỏng nghiên cứu (tùy chọn)
 ├── benchmark/                      # Bộ sinh chính sách & oracle cho thử nghiệm benchmark
 ├── data/                           # Dữ liệu fixture tổng hợp phục vụ nghiên cứu
-├── docs/                           # Tài liệu kiến trúc, API, vận hành, kết quả & ảnh showcase/charts
+├── docs/                           # Tài liệu kiến trúc, API, báo cáo (.docx/.pdf), showcase, terminal & charts
 ├── evidence/                       # Minh chứng xác thực v5.1.0 (JSON, XML, CSV, PNG)
 ├── .gateway.example/               # Bản vẽ mẫu cấu trúc .gateway/ (không chứa khóa/mật khẩu thật)
 ├── .github/workflows/verify.yml    # GitHub Actions CI pipeline
@@ -449,6 +496,9 @@ Dự án công bố minh bạch các đánh đổi và phạm vi chưa triển k
 
 ## 11. Tài liệu chuyên sâu & tham khảo
 
+* **Báo cáo Đồ án Hoàn chỉnh (Nhóm 9 — PTIT 2026):**
+  * [Báo cáo hoàn chỉnh Zero Trust Data Gateway v5.1.0 (PDF — 24 trang)](docs/report/Bao_cao_Zero_Trust_Data_Gateway_v5.1.0.pdf)
+  * [Bản nguồn chỉnh sửa Word (.docx)](docs/report/Bao_cao_Zero_Trust_Data_Gateway_v5.1.0.docx)
 * **Tài liệu kỹ thuật trong repo:**
   * [Kiến trúc & Mô hình đe dọa (Tiếng Việt)](docs/portfolio-architecture.md)
   * [Hướng dẫn Demo, Vận hành & Bảo vệ (Tiếng Việt)](docs/portfolio-demo.md)
