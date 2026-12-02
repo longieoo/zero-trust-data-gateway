@@ -24,16 +24,40 @@ A multi-tenant Zero Trust data access gateway written in Python (FastAPI), Open 
 ## Architecture
 
 ```mermaid
-flowchart LR
-    Client["Client<br/>mTLS X.509 + JWT"] --> Nginx["Nginx Edge PEP<br/>:28443 mTLS"]
-    Nginx --> Gateway["FastAPI Gateway<br/>PEP + Context PIP"]
-    Gateway --> Sessions[("PostgreSQL<br/>Shared Sessions")]
-    Gateway --> Gate{"OPA v1.4.2 +<br/>Grant Gate"}
-    Releases[("Dual-Ed25519<br/>Policy Releases")] --> Gate
-    Gate -->|allow| DataDB[("PostgreSQL 16<br/>FORCE RLS + Masking")]
-    Gate -->|deny / error| Reject["Fail-Closed 403 / 503<br/>db_queried = false"]
-    DataDB --> Audit[("SQLite WAL<br/>AES-GCM Audit & Replay")]
-    Reject --> Audit
+flowchart TD
+    Client["Client (Browser / cURL / Script)<br/>mTLS X.509 + Bearer JWT (RFC 8705)"]
+
+    subgraph Edge ["1. Edge Ingress PEP (Nginx :28443)"]
+        Proxy["Nginx Reverse Proxy<br/>- TLS 1.2/1.3 & mTLS X.509 handshake<br/>- Overwrites X-Gateway-Device-* & strips X-Forwarded-For<br/>- Injects X-Gateway-Proxy-Secret + /auth/login rate limit"]
+    end
+
+    subgraph PEP ["2. Gateway PEP (FastAPI :8000)"]
+        GatewayAPI["FastAPI Gateway<br/>- Verifies Proxy Secret, JWT Serial & PG Session<br/>- Checks active Access Grant & Bound Keyset Cursor<br/>- Validates ViewPlan contract & Fail-Closed"]
+    end
+
+    subgraph PIP ["3. Attribute PIP (Server-side Provider)"]
+        Provider["Context Provider<br/>- Account/Device Registry & Auth Version<br/>- Peer IP, Office Subnet & Asia/Bangkok Clock<br/>- Heuristic risk model (10 / 50 / 90)"]
+    end
+
+    subgraph PDP ["4. Policy PDP (OPA :8181) + Control Plane"]
+        OPA["Open Policy Agent v1.4.2<br/>- Evaluates 12 ABAC rules + ViewPlan in 1 call<br/>- Deny-Overrides Python Combiner"]
+        Releases["Offline Signed Releases<br/>- Dual Ed25519 signatures + SHA-256<br/>- Atomic active pointer"]
+    end
+
+    subgraph DEP ["5. Data PEP & Persistent Stores"]
+        Postgres[("PostgreSQL 16 (:5432)<br/>- SELECT-only gateway_reader role<br/>- SET LOCAL tenant/scope/department<br/>- AS RESTRICTIVE + FORCE RLS + SQL REDACTED")]
+        Sessions[("PostgreSQL Session Store<br/>- gateway_auth.sessions<br/>- Isolated gateway_session role")]
+        Stores[("SQLite WAL (AES-GCM)<br/>- 3-phase Audit & Decision Replay<br/>- Time-bound Access Grants")]
+    end
+
+    Client -->|HTTPS :28443| Proxy
+    Proxy -->|internal=true network| GatewayAPI
+    GatewayAPI --> Provider
+    GatewayAPI <-->|REST API| OPA
+    Releases -.->|Verify signatures| GatewayAPI
+    GatewayAPI -->|Transaction-local RLS + SQL Masking| Postgres
+    GatewayAPI <-->|jti allowlist| Sessions
+    GatewayAPI <-->|Audit & Grants| Stores
 ```
 
 Four Docker containers run across five logical layers; only Nginx exposes loopback `https://127.0.0.1:28443`, while backend containers communicate exclusively on an `internal: true` Docker network:

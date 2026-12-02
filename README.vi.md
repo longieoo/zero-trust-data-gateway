@@ -24,16 +24,40 @@ Cổng truy cập dữ liệu đa tổ chức (Multi-Tenant) theo kiến trúc Z
 ## Kiến trúc Hệ thống
 
 ```mermaid
-flowchart LR
-    Client["Client<br/>mTLS X.509 + JWT"] --> Nginx["Nginx Edge PEP<br/>:28443 mTLS"]
-    Nginx --> Gateway["FastAPI Gateway<br/>PEP + Context PIP"]
-    Gateway --> Sessions[("PostgreSQL<br/>Phiên dùng chung")]
-    Gateway --> Gate{"OPA v1.4.2 +<br/>Cổng Phê duyệt"}
-    Releases[("Chính sách ký số<br/>Dual-Ed25519")] --> Gate
-    Gate -->|allow| DataDB[("PostgreSQL 16<br/>FORCE RLS + Che cột SQL")]
-    Gate -->|deny / lỗi| Reject["Fail-Closed 403 / 503<br/>db_queried = false"]
-    DataDB --> Audit[("SQLite WAL<br/>Audit AES-GCM & Replay")]
-    Reject --> Audit
+flowchart TD
+    Client["Client (Trình duyệt / cURL / Script)<br/>mTLS X.509 + Bearer JWT (RFC 8705)"]
+
+    subgraph Edge ["1. Edge Ingress PEP (Nginx :28443)"]
+        Proxy["Nginx Reverse Proxy<br/>- Bắt tay TLS 1.2/1.3 & mTLS X.509<br/>- Ghi đè X-Gateway-Device-* & xóa X-Forwarded-For<br/>- Chèn X-Gateway-Proxy-Secret + Rate limit /auth/login"]
+    end
+
+    subgraph PEP ["2. Gateway PEP (FastAPI :8000)"]
+        GatewayAPI["FastAPI Gateway<br/>- Kiểm Proxy Secret, JWT Serial & Session PostgreSQL<br/>- Kiểm Access Grant còn hạn & Bound Keyset Cursor<br/>- Đối chiếu Contract ViewPlan & Fail-Closed"]
+    end
+
+    subgraph PIP ["3. Attribute PIP (Server-side Provider)"]
+        Provider["Context Provider<br/>- Account/Device Registry & Auth Version<br/>- Peer IP, Office Subnet & Giờ Asia/Bangkok<br/>- Mô hình rủi ro heuristic (10 / 50 / 90)"]
+    end
+
+    subgraph PDP ["4. Policy PDP (OPA :8181) + Control Plane"]
+        OPA["Open Policy Agent v1.4.2<br/>- Đánh giá 12 luật ABAC + ViewPlan trong 1 request<br/>- Combiner Deny-Overrides (Python)"]
+        Releases["Offline Signed Releases<br/>- 2 chữ ký Ed25519 + SHA-256<br/>- Active Pointer nguyên tử"]
+    end
+
+    subgraph DEP ["5. Data PEP & Lưu trữ An toàn"]
+        Postgres[("PostgreSQL 16 (:5432)<br/>- Role gateway_reader (chỉ SELECT)<br/>- SET LOCAL tenant/scope/department<br/>- AS RESTRICTIVE + FORCE RLS + SQL REDACTED")]
+        Sessions[("PostgreSQL Session Store<br/>- Schema gateway_auth.sessions<br/>- Role gateway_session tách biệt")]
+        Stores[("SQLite WAL (AES-GCM)<br/>- Audit 3 pha & Decision Replay<br/>- Access Grants có thời hạn")]
+    end
+
+    Client -->|HTTPS :28443| Proxy
+    Proxy -->|Mạng internal=true| GatewayAPI
+    GatewayAPI --> Provider
+    GatewayAPI <-->|REST API| OPA
+    Releases -.->|Đọc & xác thực chữ ký| GatewayAPI
+    GatewayAPI -->|Transaction-local RLS + SQL Masking| Postgres
+    GatewayAPI <-->|Allowlist jti| Sessions
+    GatewayAPI <-->|Audit & Grants| Stores
 ```
 
 Hệ thống triển khai 4 container Docker cho 5 lớp trách nhiệm; chỉ Nginx mở cổng loopback `https://127.0.0.1:28443`, toàn bộ dịch vụ phía sau nằm trong mạng Docker cô lập `internal: true`:
