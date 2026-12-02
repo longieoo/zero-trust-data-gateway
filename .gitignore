@@ -26,3 +26,7 @@ Thumbs.db
 
 # Generated policy-matrix output; reproducible through pytest.
 tests/policy_matrix/results.json
+
+# Local academic report exports (kept on disk, excluded from public portfolio repo)
+docs/report/
+docs/images/diagrams/01-rq-evidence-map.png
