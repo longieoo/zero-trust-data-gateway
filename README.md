@@ -120,25 +120,25 @@ Deep dive: [Architecture & Threat Model](docs/portfolio-architecture.md) · [API
 
 ## Verification & Local Benchmark (`2026-12-03`)
 
-Full release gate `python -m scripts.verify_release` passes **11/11 steps (`exit 0`)** against verified fingerprint `source_sha256 = 6b8e5abe34dcc461acdd4790a82d3d63b07105bddf5d31014d5cd7d5a4a95dd2`:
+Full release gate `python -m scripts.verify_release` passes **11/11 steps (`exit 0`)** against verified fingerprint `source_sha256 = e462c7141de85bc41db33f5d9071d9713407b1dab026d1904902194219b1baad`:
 
 | Suite | Result | Raw Evidence |
 |---|---|---|
-| **Python + Real OPA `1.4.2`** | **360 passed**, 0 failed/skipped (`171.480s`) | [evidence/pytest.xml](evidence/pytest.xml) |
+| **Python + Real OPA `1.4.2`** | **360 passed**, 0 failed/skipped (`156.333s`) | [evidence/pytest.xml](evidence/pytest.xml) |
 | **Node UI Session Unit Tests** | **PASS** (`exit 0`) | [tests/ui/gateway_session.cjs](tests/ui/gateway_session.cjs) |
-| **Live Docker E2E (`mTLS`, `RLS`, Releases)** | **32 / 32 PASS** (`4.972s`) | [evidence/live-validation.json](evidence/live-validation.json) |
-| **Governance, Real 60s Expiry & Keyset Paging** | **22 / 22 PASS** (`63.283s`) | [evidence/governance.json](evidence/governance.json) |
+| **Live Docker E2E (`mTLS`, `RLS`, Releases)** | **32 / 32 PASS** (`4.502s`) | [evidence/live-validation.json](evidence/live-validation.json) |
+| **Governance, Real 60s Expiry & Keyset Paging** | **22 / 22 PASS** (`63.218s`) | [evidence/governance.json](evidence/governance.json) |
 | **Playwright Chromium (Real Client Cert)** | **10 / 10 PASS** | [evidence/browser.json](evidence/browser.json) |
-| **Encrypted Backup & `--network none` Restore** | **31 files**, `2,003` rows, **804** encrypted snapshots OK | [evidence/recovery.json](evidence/recovery.json) |
+| **Encrypted Backup & `--network none` Restore** | **31 files**, `2,003` rows, **1,166** encrypted snapshots OK | [evidence/recovery.json](evidence/recovery.json) |
 | **Dependency Audit (`pip-audit`)** | **64 packages**, **0 CVEs** | [evidence/dependency-audit.json](evidence/dependency-audit.json) |
 
 Closed-loop HTTPS benchmark (`300` measured samples + `30` warmup, CA-verified, `100`-row cap, audit & shared PG sessions enabled — [benchmark.json](evidence/benchmark.json)):
 
 | Concurrency | Samples | $P_{50}$ Latency (ms) | $P_{95}$ Latency (ms) | Throughput (RPS) | Errors | OPA Eval $P_{50}$ (ms) |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| **1** | 100 | **49.46** | 60.72 | 20.10 | 0 | **0.999** |
-| **5** | 100 | **92.24** | 132.26 | **51.27** | 0 | **1.142** |
-| **10** | 100 | **186.94** | 261.60 | **51.51** | 0 | **1.149** |
+| **1** | 100 | **59.09** | 74.77 | 16.40 | 0 | **1.068** |
+| **5** | 100 | **105.18** | 142.27 | **45.81** | 0 | **1.210** |
+| **10** | 100 | **262.19** | 374.93 | 36.71 | 0 | **1.500** |
 
 ![Benchmark Latency and Throughput](docs/images/charts/benchmark-latency-rps.png)
 

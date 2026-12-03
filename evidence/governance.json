@@ -1,7 +1,7 @@
 {
-  "executed_at": "2026-12-03T00:20:18.024243+00:00",
+  "executed_at": "2026-12-03T00:36:51.123622+00:00",
   "target": "CA-verified HTTPS local demo Gateway",
-  "elapsed_seconds": 63.28349669999443,
+  "elapsed_seconds": 63.21840749998228,
   "complete": true,
   "passed": 22,
   "checks": [
@@ -10,7 +10,7 @@
       "pass": true,
       "evidence": {
         "http": 403,
-        "request_id": "53d79e8b-b21f-47d6-8d95-29fa6c848a30",
+        "request_id": "cf801373-48a9-43a4-8743-5bb3ef49b96e",
         "decision": "DENY",
         "reason_code": "ACCESS_APPROVAL_REQUIRED",
         "db_queried": false,
@@ -26,7 +26,7 @@
       "pass": true,
       "evidence": {
         "http": 201,
-        "request_id": "cc2f03fa-5e36-4a3f-b85d-72dc46947750",
+        "request_id": "063267eb-d38d-4db7-a387-67052bce87a8",
         "decision": null,
         "reason_code": null,
         "db_queried": null,
@@ -42,7 +42,7 @@
       "pass": true,
       "evidence": {
         "http": 403,
-        "request_id": "adbf93bb-9fae-4438-92a6-4d448f88a937",
+        "request_id": "210294f5-0d67-48ad-b201-465db4f5aab8",
         "decision": "DENY",
         "reason_code": "UNTRUSTED_CONTEXT",
         "db_queried": false,
@@ -58,7 +58,7 @@
       "pass": true,
       "evidence": {
         "http": 404,
-        "request_id": "32f72636-4eba-4116-a951-6a88cb2e49b8",
+        "request_id": "f300199e-2294-4e83-8ebc-0489c9a29371",
         "decision": "DENY",
         "reason_code": "UNKNOWN_RESOURCE",
         "db_queried": false,
@@ -74,7 +74,7 @@
       "pass": true,
       "evidence": {
         "http": 201,
-        "request_id": "5c969d62-90fc-45e8-bda4-8aff283ca507",
+        "request_id": "aedf53f7-45ad-461e-8430-d70bbf5a7b11",
         "decision": null,
         "reason_code": null,
         "db_queried": null,
@@ -90,7 +90,7 @@
       "pass": true,
       "evidence": {
         "http": 403,
-        "request_id": "6ea72ee0-ea16-4ffb-8734-dbbcf74a4575",
+        "request_id": "625b85bf-bbb5-4f96-863e-4e9324ba490f",
         "decision": "DENY",
         "reason_code": "UNTRUSTED_CONTEXT",
         "db_queried": false,
@@ -106,14 +106,14 @@
       "pass": true,
       "evidence": {
         "http": 200,
-        "request_id": "cc2f03fa-5e36-4a3f-b85d-72dc46947750",
+        "request_id": "063267eb-d38d-4db7-a387-67052bce87a8",
         "decision": null,
         "reason_code": null,
         "db_queried": null,
         "status": "APPROVED",
         "tenant_id": "demo",
-        "expires_at": "2026-12-03T00:34:15+00:00",
-        "approved_at": "2026-12-03T00:19:15+00:00",
+        "expires_at": "2026-12-03T00:50:48+00:00",
+        "approved_at": "2026-12-03T00:35:48+00:00",
         "revoked_at": null
       }
     },
@@ -122,7 +122,7 @@
       "pass": true,
       "evidence": {
         "http": 200,
-        "request_id": "adf4fa6b-63a1-4037-a1b6-6ad32ab1de8a",
+        "request_id": "b5f155ad-87b0-49cf-9af0-62a8b4ea1d65",
         "decision": "ALLOW",
         "reason_code": "ROLE_PERMISSION",
         "db_queried": true,
@@ -138,15 +138,15 @@
       "pass": true,
       "evidence": {
         "http": 200,
-        "request_id": "cc2f03fa-5e36-4a3f-b85d-72dc46947750",
+        "request_id": "063267eb-d38d-4db7-a387-67052bce87a8",
         "decision": null,
         "reason_code": null,
         "db_queried": null,
         "status": "REVOKED",
         "tenant_id": "demo",
-        "expires_at": "2026-12-03T00:34:15+00:00",
-        "approved_at": "2026-12-03T00:19:15+00:00",
-        "revoked_at": "2026-12-03T00:19:15+00:00"
+        "expires_at": "2026-12-03T00:50:48+00:00",
+        "approved_at": "2026-12-03T00:35:48+00:00",
+        "revoked_at": "2026-12-03T00:35:48+00:00"
       }
     },
     {
@@ -154,7 +154,7 @@
       "pass": true,
       "evidence": {
         "http": 403,
-        "request_id": "ce2ac7e8-1d7b-46ec-9dbc-c14877eebc9f",
+        "request_id": "d174532a-d431-4e5e-a0b6-ee38e4f27e6e",
         "decision": "DENY",
         "reason_code": "ACCESS_APPROVAL_REQUIRED",
         "db_queried": false,
@@ -170,7 +170,7 @@
       "pass": true,
       "evidence": {
         "http": 201,
-        "request_id": "395d27f4-793e-4163-a66e-ff4b79dac65d",
+        "request_id": "d04946fe-4a60-4ff7-aaec-1ce940e88099",
         "decision": null,
         "reason_code": null,
         "db_queried": null,
@@ -186,14 +186,14 @@
       "pass": true,
       "evidence": {
         "http": 200,
-        "request_id": "395d27f4-793e-4163-a66e-ff4b79dac65d",
+        "request_id": "d04946fe-4a60-4ff7-aaec-1ce940e88099",
         "decision": null,
         "reason_code": null,
         "db_queried": null,
         "status": "APPROVED",
         "tenant_id": "demo",
-        "expires_at": "2026-12-03T00:34:15+00:00",
-        "approved_at": "2026-12-03T00:19:15+00:00",
+        "expires_at": "2026-12-03T00:50:48+00:00",
+        "approved_at": "2026-12-03T00:35:48+00:00",
         "revoked_at": null
       }
     },
@@ -202,7 +202,7 @@
       "pass": true,
       "evidence": {
         "http": 403,
-        "request_id": "59e22e60-da3d-429a-9410-1d384a7f58bb",
+        "request_id": "ff4fe770-c493-408b-be7b-a9484fd2bcd4",
         "decision": "DENY",
         "reason_code": "INSUFFICIENT_CLEARANCE",
         "db_queried": false,
@@ -218,7 +218,7 @@
       "pass": true,
       "evidence": {
         "http": 201,
-        "request_id": "ce81f4a8-83c2-4871-8a98-9170d83d50b6",
+        "request_id": "6c8d20a7-014b-4888-842f-3717ec695d11",
         "decision": null,
         "reason_code": null,
         "db_queried": null,
@@ -234,14 +234,14 @@
       "pass": true,
       "evidence": {
         "http": 200,
-        "request_id": "ce81f4a8-83c2-4871-8a98-9170d83d50b6",
+        "request_id": "6c8d20a7-014b-4888-842f-3717ec695d11",
         "decision": null,
         "reason_code": null,
         "db_queried": null,
         "status": "APPROVED",
         "tenant_id": "demo",
-        "expires_at": "2026-12-03T00:20:15+00:00",
-        "approved_at": "2026-12-03T00:19:15+00:00",
+        "expires_at": "2026-12-03T00:36:48+00:00",
+        "approved_at": "2026-12-03T00:35:48+00:00",
         "revoked_at": null
       }
     },
@@ -250,7 +250,7 @@
       "pass": true,
       "evidence": {
         "http": 200,
-        "request_id": "9d581590-89ea-4542-bdbe-e031a193ef48",
+        "request_id": "053004c5-b562-4efb-8d27-d18e312d360c",
         "decision": "ALLOW",
         "reason_code": "ROLE_PERMISSION",
         "db_queried": true,
@@ -274,7 +274,7 @@
       "pass": true,
       "evidence": {
         "http": 200,
-        "request_id": "6af39952-abbd-410d-b241-1ddf66a0fb1f",
+        "request_id": "0008221b-39b2-4136-84c3-46426b153a58",
         "decision": "ALLOW",
         "reason_code": "ROLE_PERMISSION",
         "db_queried": true,
@@ -292,7 +292,7 @@
       "pass": true,
       "evidence": {
         "http": 422,
-        "request_id": "4f43a3ec-daf6-4109-b8d1-a09296d1e70c",
+        "request_id": "087251cb-e8a7-4f8d-8331-458b14795e81",
         "decision": "DENY",
         "reason_code": "INVALID_CURSOR",
         "db_queried": false,
@@ -308,7 +308,7 @@
       "pass": true,
       "evidence": {
         "http": 422,
-        "request_id": "db092fef-cb75-4b74-a9a1-b530f4eaa78f",
+        "request_id": "ef9211e3-9702-490b-987d-078ba8a3bd29",
         "decision": "DENY",
         "reason_code": "INVALID_CURSOR",
         "db_queried": false,
@@ -324,7 +324,7 @@
       "pass": true,
       "evidence": {
         "http": 422,
-        "request_id": "f6c9a2f8-07ba-4304-a994-d1cbc2f1faf2",
+        "request_id": "b5d99511-241c-4244-af12-41ccd6ff7905",
         "decision": "DENY",
         "reason_code": "INVALID_CURSOR",
         "db_queried": false,
@@ -340,7 +340,7 @@
       "pass": true,
       "evidence": {
         "http": 403,
-        "request_id": "912bdb1d-775c-4ee5-9f32-5a8fa9c215af",
+        "request_id": "95321b8a-5ac5-4182-a643-86902afc6173",
         "decision": "DENY",
         "reason_code": "ACCESS_APPROVAL_REQUIRED",
         "db_queried": false,
@@ -349,8 +349,8 @@
         "expires_at": null,
         "approved_at": null,
         "revoked_at": null,
-        "checked_at": "2026-12-03T00:20:17.867145+00:00",
-        "grant_expires_at": "2026-12-03T00:20:15+00:00"
+        "checked_at": "2026-12-03T00:36:50.952802+00:00",
+        "grant_expires_at": "2026-12-03T00:36:48+00:00"
       }
     }
   ]

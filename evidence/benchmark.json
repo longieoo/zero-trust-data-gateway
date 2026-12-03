@@ -1,5 +1,5 @@
 {
-  "executed_at": "2026-12-03T00:20:53.280090+00:00",
+  "executed_at": "2026-12-03T00:37:28.443369+00:00",
   "measured_samples": 300,
   "warmup_samples": 30,
   "workload": "customers; analyst; TLS verified; 100-row cap; audit ON; shared PostgreSQL sessions",
@@ -9,32 +9,32 @@
     {
       "concurrency": 1,
       "requests": 100,
-      "elapsed_seconds": 4.97400759998709,
-      "p50_ms": 49.46050001308322,
-      "p95_ms": 60.71809999411926,
-      "rps": 20.10451290831553,
+      "elapsed_seconds": 6.096733999991557,
+      "p50_ms": 59.08899998757988,
+      "p95_ms": 74.77109998581,
+      "rps": 16.40222453532309,
       "errors": 0,
-      "opa_eval_p50_ms": 0.999269
+      "opa_eval_p50_ms": 1.068191
     },
     {
       "concurrency": 5,
       "requests": 100,
-      "elapsed_seconds": 1.9505237999837846,
-      "p50_ms": 92.23810001276433,
-      "p95_ms": 132.2634999814909,
-      "rps": 51.268279833771494,
+      "elapsed_seconds": 2.1828106000029948,
+      "p50_ms": 105.17959998105653,
+      "p95_ms": 142.2704000142403,
+      "rps": 45.8124951380861,
       "errors": 0,
-      "opa_eval_p50_ms": 1.141669
+      "opa_eval_p50_ms": 1.209683
     },
     {
       "concurrency": 10,
       "requests": 100,
-      "elapsed_seconds": 1.941335599985905,
-      "p50_ms": 186.9367000181228,
-      "p95_ms": 261.59670000197366,
-      "rps": 51.510928868108145,
+      "elapsed_seconds": 2.7239534000109416,
+      "p50_ms": 262.18530000187457,
+      "p95_ms": 374.9270999978762,
+      "rps": 36.71134755814777,
       "errors": 0,
-      "opa_eval_p50_ms": 1.148916
+      "opa_eval_p50_ms": 1.500148
     }
   ]
 }

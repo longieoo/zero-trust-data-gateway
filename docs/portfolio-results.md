@@ -6,16 +6,16 @@ Tạo từ lượt final gate kết thúc ngày **2026-12-03**. Đây là thực
 
 | Nhóm | Kết quả thực thi | Minh chứng |
 |---|---|---|
-| Python với OPA thật | 360 passed, 0 failed/error, 0 platform skip; 171.480 giây | [JUnit](../evidence/pytest.xml) |
+| Python với OPA thật | 360 passed, 0 failed/error, 0 platform skip; 156.333 giây | [JUnit](../evidence/pytest.xml) |
 | Docker, mTLS, RLS, policy/recovery | 32/32 PASS | [Live JSON](../evidence/live-validation.json) |
 | Phê duyệt, expiry và pagination | 22/22 PASS | [Governance JSON](../evidence/governance.json) |
 | Trình duyệt thật | 10/10 PASS; Playwright Chromium | [Browser JSON](../evidence/browser.json) |
 | Sao lưu và khôi phục cô lập | 31 file, PostgreSQL restored, SQLite integrity OK | [Recovery JSON](../evidence/recovery.json) |
-| Snapshot kiểm toán khôi phục | 804 snapshot xác thực/giải mã; nội dung không công bố | Recovery JSON |
+| Snapshot kiểm toán khôi phục | 1166 snapshot xác thực/giải mã; nội dung không công bố | Recovery JSON |
 | Dependency audit Python | 64 packages; 0 lỗ hổng đã biết được trả về tại thời điểm quét | [pip-audit JSON](../evidence/dependency-audit.json) |
 | Source trong lượt gate | Không đổi; mọi bước exit 0 | [Receipt](../evidence/verification-receipt.json) |
 
-Source/config SHA-256: `6b8e5abe34dcc461acdd4790a82d3d63b07105bddf5d31014d5cd7d5a4a95dd2`. Receipt bao phủ code/config/test, không bao phủ mọi tài liệu hoặc chứng minh nguồn chưa bị administrator thay. Log đầy đủ lưu cục bộ và trong CI artifact; các file log không được đưa vào source package.
+Source/config SHA-256: `e462c7141de85bc41db33f5d9071d9713407b1dab026d1904902194219b1baad`. Receipt bao phủ code/config/test, không bao phủ mọi tài liệu hoặc chứng minh nguồn chưa bị administrator thay. Log đầy đủ lưu cục bộ và trong CI artifact; các file log không được đưa vào source package.
 
 Chỉ ca kiểm tra Windows file-sharing được phép SKIP trên Linux. Mọi skip khác hoặc lỗi test làm bước tổng hợp thất bại; số pass luôn trừ số skip thực tế, không đổi SKIP thành PASS.
 
@@ -58,9 +58,9 @@ Số dòng customer thực tế: **2003**; financial: **2**; production: **2**. 
 
 | Concurrent clients | Mẫu | P50 ms | P95 ms | RPS | Lỗi | OPA P50 ms |
 |---|---:|---:|---:|---:|---:|---:|
-| 1 | 100 | 49.46 | 60.72 | 20.10 | 0 | 0.999 |
-| 5 | 100 | 92.24 | 132.26 | 51.27 | 0 | 1.142 |
-| 10 | 100 | 186.94 | 261.60 | 51.51 | 0 | 1.149 |
+| 1 | 100 | 59.09 | 74.77 | 16.40 | 0 | 1.068 |
+| 5 | 100 | 105.18 | 142.27 | 45.81 | 0 | 1.210 |
+| 10 | 100 | 262.19 | 374.93 | 36.71 | 0 | 1.500 |
 
 Nguồn: [summary](../evidence/benchmark.json), [raw CSV](../evidence/benchmark-samples.csv). Script sinh báo cáo đối chiếu lại phân vị từ CSV, không chép số mục tiêu. Đây là đo trên một máy có thể chia sẻ CPU/IO với dự án khác; không phải production capacity, open-loop load test hay bằng chứng nhân quả so sánh với các bản cũ.
 
