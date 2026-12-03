@@ -1,4 +1,4 @@
-FROM python:3.12.10-slim
+FROM python:3.15.2-slim
 WORKDIR /project
 COPY requirements-lock.txt .
 RUN pip install --no-cache-dir -r requirements-lock.txt
