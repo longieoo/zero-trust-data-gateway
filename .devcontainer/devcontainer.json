@@ -1,0 +1,18 @@
+{
+  "name": "Zero Trust Data Gateway",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {},
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "22"
+    }
+  },
+  "forwardPorts": [28443],
+  "portsAttributes": {
+    "28443": {
+      "label": "Zero Trust Data Gateway (HTTPS/mTLS)",
+      "onAutoForward": "notify"
+    }
+  },
+  "postCreateCommand": "bash .devcontainer/post-create.sh"
+}

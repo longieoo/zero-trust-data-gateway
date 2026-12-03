@@ -3,12 +3,16 @@
 > 🇬🇧 **English** (`README.md`) | 🇻🇳 **[Tiếng Việt](README.vi.md)**
 
 [![CI Verification](https://github.com/longieoo/zero-trust-data-gateway/actions/workflows/verify.yml/badge.svg)](https://github.com/longieoo/zero-trust-data-gateway/actions/workflows/verify.yml)
+[![DevSecOps Security](https://github.com/longieoo/zero-trust-data-gateway/actions/workflows/security.yml/badge.svg)](https://github.com/longieoo/zero-trust-data-gateway/actions/workflows/security.yml)
+[![Security Portal](https://github.com/longieoo/zero-trust-data-gateway/actions/workflows/pages.yml/badge.svg)](https://github.com/longieoo/zero-trust-data-gateway/actions/workflows/pages.yml)
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-3776ab.svg)](pyproject.toml)
 [![OPA v1.4.2](https://img.shields.io/badge/OPA-v1.4.2-7c3aed.svg)](https://www.openpolicyagent.org/)
 [![PostgreSQL 16 FORCE RLS](https://img.shields.io/badge/PostgreSQL-16%20FORCE%20RLS-0284c7.svg)](https://www.postgresql.org/docs/16/ddl-rowsecurity.html)
 [![RFC 8705 mTLS](https://img.shields.io/badge/Security-RFC%208705%20mTLS-dc2626.svg)](https://datatracker.ietf.org/doc/html/rfc8705)
 
 A multi-tenant Zero Trust data access gateway written in Python (FastAPI), Open Policy Agent (Rego), PostgreSQL 16, and Nginx. Every request is authenticated and authorized end to end along `mTLS X.509 → RFC 8705 JWT → Dual-Ed25519 Signed OPA Policies → PostgreSQL FORCE RLS + SQL 'REDACTED' Masking`, backed by time-limited access approvals, session-bound keyset pagination, AES-GCM encrypted audit logs, and isolated `--network none` restore verification.
+
+> 🌐 **Live Portfolio Links:** [Security Posture &amp; Policy Portal](https://longieoo.github.io/zero-trust-data-gateway/) · [Interactive OpenAPI 3.1 Explorer](https://longieoo.github.io/zero-trust-data-gateway/api.html) · [Launch 1-Click Codespaces](https://codespaces.new/longieoo/zero-trust-data-gateway)
 
 ![Zero Trust Data Gateway Web UI](docs/images/showcase/01-analyst-rls-ddm.png)
 
@@ -114,27 +118,27 @@ Deep dive: [Architecture & Threat Model](docs/portfolio-architecture.md) · [API
 
 </details>
 
-## Verification & Local Benchmark (`2026-12-02`)
+## Verification & Local Benchmark (`2026-12-03`)
 
-Full release gate `python -m scripts.verify_release` passes **11/11 steps (`exit 0`)** against verified fingerprint `source_sha256 = 81103c6224cb8b6e58ea6da8533c3591aa4a8ad39670a9219d851eb953ef13c1`:
+Full release gate `python -m scripts.verify_release` passes **11/11 steps (`exit 0`)** against verified fingerprint `source_sha256 = 6b8e5abe34dcc461acdd4790a82d3d63b07105bddf5d31014d5cd7d5a4a95dd2`:
 
 | Suite | Result | Raw Evidence |
 |---|---|---|
-| **Python + Real OPA `1.4.2`** | **359 passed**, 0 failed/skipped (`114.021s`) | [evidence/pytest.xml](evidence/pytest.xml) |
+| **Python + Real OPA `1.4.2`** | **360 passed**, 0 failed/skipped (`171.480s`) | [evidence/pytest.xml](evidence/pytest.xml) |
 | **Node UI Session Unit Tests** | **PASS** (`exit 0`) | [tests/ui/gateway_session.cjs](tests/ui/gateway_session.cjs) |
-| **Live Docker E2E (`mTLS`, `RLS`, Releases)** | **32 / 32 PASS** (`5.834s`) | [evidence/live-validation.json](evidence/live-validation.json) |
-| **Governance, Real 60s Expiry & Keyset Paging** | **22 / 22 PASS** (`63.407s`) | [evidence/governance.json](evidence/governance.json) |
+| **Live Docker E2E (`mTLS`, `RLS`, Releases)** | **32 / 32 PASS** (`4.972s`) | [evidence/live-validation.json](evidence/live-validation.json) |
+| **Governance, Real 60s Expiry & Keyset Paging** | **22 / 22 PASS** (`63.283s`) | [evidence/governance.json](evidence/governance.json) |
 | **Playwright Chromium (Real Client Cert)** | **10 / 10 PASS** | [evidence/browser.json](evidence/browser.json) |
-| **Encrypted Backup & `--network none` Restore** | **31 files**, `2,003` rows, **390** encrypted snapshots OK | [evidence/recovery.json](evidence/recovery.json) |
+| **Encrypted Backup & `--network none` Restore** | **31 files**, `2,003` rows, **804** encrypted snapshots OK | [evidence/recovery.json](evidence/recovery.json) |
 | **Dependency Audit (`pip-audit`)** | **64 packages**, **0 CVEs** | [evidence/dependency-audit.json](evidence/dependency-audit.json) |
 
 Closed-loop HTTPS benchmark (`300` measured samples + `30` warmup, CA-verified, `100`-row cap, audit & shared PG sessions enabled — [benchmark.json](evidence/benchmark.json)):
 
 | Concurrency | Samples | $P_{50}$ Latency (ms) | $P_{95}$ Latency (ms) | Throughput (RPS) | Errors | OPA Eval $P_{50}$ (ms) |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| **1** | 100 | **58.60** | 71.98 | 17.28 | 0 | **1.064** |
-| **5** | 100 | **99.86** | 135.75 | **48.54** | 0 | **1.099** |
-| **10** | 100 | **202.60** | 318.96 | 46.91 | 0 | **1.244** |
+| **1** | 100 | **49.46** | 60.72 | 20.10 | 0 | **0.999** |
+| **5** | 100 | **92.24** | 132.26 | **51.27** | 0 | **1.142** |
+| **10** | 100 | **186.94** | 261.60 | **51.51** | 0 | **1.149** |
 
 ![Benchmark Latency and Throughput](docs/images/charts/benchmark-latency-rps.png)
 

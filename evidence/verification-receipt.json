@@ -1,74 +1,74 @@
 {
-  "executed_at": "2026-12-02T01:20:08.713218+00:00",
+  "executed_at": "2026-12-03T00:21:03.395147+00:00",
   "application_version": "5.1.0",
-  "source_sha256": "81103c6224cb8b6e58ea6da8533c3591aa4a8ad39670a9219d851eb953ef13c1",
+  "source_sha256": "6b8e5abe34dcc461acdd4790a82d3d63b07105bddf5d31014d5cd7d5a4a95dd2",
   "source_unchanged": true,
   "passed": true,
   "steps": [
     {
       "step": "lint",
       "returncode": 0,
-      "elapsed_seconds": 0.14176999999472173,
+      "elapsed_seconds": 0.18280109998886473,
       "log": "lint.log"
     },
     {
       "step": "pytest",
       "returncode": 0,
-      "elapsed_seconds": 115.77118780000455,
+      "elapsed_seconds": 174.10235979998833,
       "log": "pytest.log"
     },
     {
       "step": "ui-unit",
       "returncode": 0,
-      "elapsed_seconds": 0.05474269999831449,
+      "elapsed_seconds": 0.10869359999196604,
       "log": "ui-unit.log"
     },
     {
       "step": "compose",
       "returncode": 0,
-      "elapsed_seconds": 23.12589360000129,
+      "elapsed_seconds": 17.607147000002442,
       "log": "compose.log"
     },
     {
       "step": "live",
       "returncode": 0,
-      "elapsed_seconds": 7.009638999996241,
+      "elapsed_seconds": 6.063842400006251,
       "log": "live.log"
     },
     {
       "step": "governance",
       "returncode": 0,
-      "elapsed_seconds": 64.4537421999994,
+      "elapsed_seconds": 64.23947020000196,
       "log": "governance.log"
     },
     {
       "step": "backup",
       "returncode": 0,
-      "elapsed_seconds": 8.425940000000992,
+      "elapsed_seconds": 9.41411860001972,
       "log": "backup.log"
     },
     {
       "step": "restore",
       "returncode": 0,
-      "elapsed_seconds": 3.965323199998238,
+      "elapsed_seconds": 4.032280999992508,
       "log": "restore.log"
     },
     {
       "step": "browser",
       "returncode": 0,
-      "elapsed_seconds": 6.088615699998627,
+      "elapsed_seconds": 10.53733769999235,
       "log": "browser.log"
     },
     {
       "step": "benchmark",
       "returncode": 0,
-      "elapsed_seconds": 11.944330600003013,
+      "elapsed_seconds": 11.27700279999408,
       "log": "benchmark.log"
     },
     {
       "step": "dependency-audit",
       "returncode": 0,
-      "elapsed_seconds": 3.1826497000001837,
+      "elapsed_seconds": 9.986075299995719,
       "log": "dependency-audit.log"
     }
   ],
@@ -98,6 +98,7 @@
     "policies/policies.json": "44c7cc7acf4fd6b3c7b9542d8a64a45af9448ada6942b1311dd4d06757a80410",
     "scripts/backup_restore.py": "4877d71bd5b145b1532152d76789d4ba6cf49ebcf43f2b6a27506d0f4f373056",
     "scripts/benchmark_portfolio.py": "2cead7320c090856d288eaa2fb36693aed795b27b4ea91c885d83883e2746568",
+    "scripts/build_pages.py": "5e2d902106db5ad52ec4e438caf26bcf4b1d1b4e6853ca79b72f51e35b81f59f",
     "scripts/build_policies.py": "3f44573b821be0116b1ba6fca319fc83d437d8559662d0538697aecf89dc5c2d",
     "scripts/export_device.py": "fa0a64d677d13a422d978c461c2878c0ae630613a9924e4ca7f6d1689b51b78a",
     "scripts/gateway_rls.sql": "62c8acb90477af41e8c05715c72c4bb23836483c3bf8f48aeeed86293e9d7bb5",
@@ -153,6 +154,7 @@
     "tests/unit/test_analysis.py": "570747336693696a6fc1c29f15de8d5ea0107713f99898281e73da7a5160a5bb",
     "tests/unit/test_backup_restore.py": "22a8cd3f95917e21b720538cabdee260e6c40dedf5d7e5340fa00ad65864694e",
     "tests/unit/test_benchmark_oracle.py": "b24a7dccb1fdb81c6c401808bcffca11ab8f23594ca225b9bc950eb6a2923711",
+    "tests/unit/test_build_pages.py": "b7ebf8ea0d37ce8679ed14534b09a4aaf59b9e1ddced76074a1e263f10a8b408",
     "tests/unit/test_contracts.py": "7a25c965831a72683b2669de01291ab21458bbaae39a7da5ccb61ddf72b59fe1",
     "tests/unit/test_gateway_setup.py": "2dc79ea136bdcf06bdacfac187503695329699811ed5b3d9111096f727220eb1",
     "tests/unit/test_operations.py": "a4b195ca3a5407bf2904a07885eeab5269f408251e6bab42c59e8cb6a3df9924",
@@ -170,6 +172,9 @@
     "benchmark/oracle.py": "104f9843ab116e95061a6bd1433d177db7b00dc1ff4533d50fa02ecc09fa6385",
     "benchmark/runner.py": "3462f46c30f4312a4f32fe9f925b75e732e43c7ea6240a14cc0a1fbdc1bab3a2",
     "benchmark/__init__.py": "6b6595a8d78da8c2353d2f97d19088171cf75a3080b25152414400d202be24cc",
+    ".github/dependabot.yml": "3d96b085f5bec7f4a62b678b1a5428ed2b6326a4578b8f911318f783887800fc",
+    ".github/workflows/pages.yml": "250e2803b6cc134cf2fafaafb29a5380307154804e4a208e8de9eeee71d57c7f",
+    ".github/workflows/security.yml": "80432d3ab51c7e27998f33ec777e5c2aebd4703d7ad3c550cef2586656811444",
     ".github/workflows/verify.yml": "531e312094d468c98722c9b8f704147ff13723daa204941cc735bf8fb615e756",
     "requirements-audit.txt": "7b4acc391ab477d5fedd5d34f8d7c4da0afdae1a6c0643aa0f877220386c75ba",
     "requirements-gateway.txt": "d0e1ba394977b2e631b0ade5b35558949b4b323b40359a155a5cbb7cb34f64cb",

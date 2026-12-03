@@ -3,12 +3,16 @@
 > 🇬🇧 **[English](README.md)** | 🇻🇳 **Tiếng Việt** (`README.vi.md`)
 
 [![CI Verification](https://github.com/longieoo/zero-trust-data-gateway/actions/workflows/verify.yml/badge.svg)](https://github.com/longieoo/zero-trust-data-gateway/actions/workflows/verify.yml)
+[![DevSecOps Security](https://github.com/longieoo/zero-trust-data-gateway/actions/workflows/security.yml/badge.svg)](https://github.com/longieoo/zero-trust-data-gateway/actions/workflows/security.yml)
+[![Security Portal](https://github.com/longieoo/zero-trust-data-gateway/actions/workflows/pages.yml/badge.svg)](https://github.com/longieoo/zero-trust-data-gateway/actions/workflows/pages.yml)
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-3776ab.svg)](pyproject.toml)
 [![OPA v1.4.2](https://img.shields.io/badge/OPA-v1.4.2-7c3aed.svg)](https://www.openpolicyagent.org/)
 [![PostgreSQL 16 FORCE RLS](https://img.shields.io/badge/PostgreSQL-16%20FORCE%20RLS-0284c7.svg)](https://www.postgresql.org/docs/16/ddl-rowsecurity.html)
 [![RFC 8705 mTLS](https://img.shields.io/badge/Security-RFC%208705%20mTLS-dc2626.svg)](https://datatracker.ietf.org/doc/html/rfc8705)
 
 Cổng truy cập dữ liệu đa tổ chức (Multi-Tenant) theo kiến trúc Zero Trust, xây dựng với Python (FastAPI), Open Policy Agent (Rego), PostgreSQL 16 và Nginx. Mọi yêu cầu được xác thực và kiểm soát xuyên suốt từ `mTLS X.509 → RFC 8705 JWT → Chính sách OPA ký số kép Ed25519 → PostgreSQL FORCE RLS + che cột SQL 'REDACTED'`, đi kèm phê duyệt truy cập có thời hạn, phân trang keyset ràng buộc phiên, kiểm toán mã hóa AES-GCM và kiểm chứng khôi phục cô lập `--network none`.
+
+> 🌐 **Liên kết Trực tuyến:** [Cổng Kiểm chứng & Chính sách Bảo mật](https://longieoo.github.io/zero-trust-data-gateway/) · [OpenAPI 3.1 Explorer](https://longieoo.github.io/zero-trust-data-gateway/api.html) · [Mở Codespaces 1-Click](https://codespaces.new/longieoo/zero-trust-data-gateway)
 
 ![Giao diện Web UI Zero Trust Data Gateway](docs/images/showcase/01-analyst-rls-ddm.png)
 
@@ -114,27 +118,27 @@ Chi tiết kỹ thuật: [Kiến trúc & Mô hình Đe dọa](docs/portfolio-arc
 
 </details>
 
-## Kết quả Kiểm chứng & Benchmark (`2026-12-02`)
+## Kết quả Kiểm chứng & Benchmark (`2026-12-03`)
 
-Cổng xác minh `python -m scripts.verify_release` đạt **11/11 bước (`exit 0`)** với mã băm đã khóa `source_sha256 = 81103c6224cb8b6e58ea6da8533c3591aa4a8ad39670a9219d851eb953ef13c1`:
+Cổng xác minh `python -m scripts.verify_release` đạt **11/11 bước (`exit 0`)** với mã băm đã khóa `source_sha256 = 6b8e5abe34dcc461acdd4790a82d3d63b07105bddf5d31014d5cd7d5a4a95dd2`:
 
 | Bộ kiểm thử | Kết quả | Minh chứng gốc |
 |---|---|---|
-| **Python + OPA `1.4.2` thật** | **359 passed**, 0 failed/skipped (`114.021s`) | [evidence/pytest.xml](evidence/pytest.xml) |
+| **Python + OPA `1.4.2` thật** | **360 passed**, 0 failed/skipped (`171.480s`) | [evidence/pytest.xml](evidence/pytest.xml) |
 | **Node UI Session Unit Tests** | **PASS** (`exit 0`) | [tests/ui/gateway_session.cjs](tests/ui/gateway_session.cjs) |
-| **Live Docker E2E (`mTLS`, `RLS`, Releases)** | **32 / 32 PASS** (`5.834s`) | [evidence/live-validation.json](evidence/live-validation.json) |
-| **Access Governance, Expiry 60s thật & Keyset** | **22 / 22 PASS** (`63.407s`) | [evidence/governance.json](evidence/governance.json) |
+| **Live Docker E2E (`mTLS`, `RLS`, Releases)** | **32 / 32 PASS** (`4.972s`) | [evidence/live-validation.json](evidence/live-validation.json) |
+| **Access Governance, Expiry 60s thật & Keyset** | **22 / 22 PASS** (`63.283s`) | [evidence/governance.json](evidence/governance.json) |
 | **Playwright Chromium (Client Cert thật)** | **10 / 10 PASS** | [evidence/browser.json](evidence/browser.json) |
-| **Sao lưu Mã hóa & Khôi phục `--network none`** | **31 files**, `2.003` rows, **390** encrypted snapshots OK | [evidence/recovery.json](evidence/recovery.json) |
+| **Sao lưu Mã hóa & Khôi phục `--network none`** | **31 files**, `2.003` rows, **804** encrypted snapshots OK | [evidence/recovery.json](evidence/recovery.json) |
 | **Dependency Audit (`pip-audit`)** | **64 packages**, **0 lỗ hổng** | [evidence/dependency-audit.json](evidence/dependency-audit.json) |
 
 Benchmark HTTPS vòng kín (`300` mẫu đo + `30` warmup, xác thực CA, giới hạn `100` dòng, bật audit & shared PG sessions — [benchmark.json](evidence/benchmark.json)):
 
 | Đồng thời (`concurrency`) | Mẫu đo | Độ trễ $P_{50}$ (ms) | Độ trễ $P_{95}$ (ms) | Thông lượng (RPS) | Lỗi | OPA Eval $P_{50}$ (ms) |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| **1** | 100 | **58.60** | 71.98 | 17.28 | 0 | **1.064** |
-| **5** | 100 | **99.86** | 135.75 | **48.54** | 0 | **1.099** |
-| **10** | 100 | **202.60** | 318.96 | 46.91 | 0 | **1.244** |
+| **1** | 100 | **49.46** | 60.72 | 20.10 | 0 | **0.999** |
+| **5** | 100 | **92.24** | 132.26 | **51.27** | 0 | **1.142** |
+| **10** | 100 | **186.94** | 261.60 | **51.51** | 0 | **1.149** |
 
 ![Biểu đồ Độ trễ và Thông lượng Benchmark](docs/images/charts/benchmark-latency-rps.png)
 
