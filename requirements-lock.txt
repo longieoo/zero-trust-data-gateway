@@ -36,7 +36,7 @@ protobuf==6.33.6
 psycopg==3.2.10
 psycopg-binary==3.2.10
 psycopg-pool==3.2.6
-pyarrow==25.0.1
+pyarrow==26.0.1
 pycparser==3.12
 pydantic==2.11.5
 pydantic-core==2.33.2
